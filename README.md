@@ -1,12 +1,10 @@
 # Evan Gribar — Portfolio
 
-My portfolio with selected software projects and relevant experience.
+My professional portfolio focused on business technology, operations, and strategy.
 
 **Website:** https://evan-gribar-portfolio.vercel.app/
 
-The animated project example is illustrative, **not a live product run** or evidence of external adoption. See the underlying repository for implementation and documentation:
-
-- [SemVerge](https://github.com/EvanGribar/semverge) — release automation for GitHub.
+Project showcases are temporarily hidden from the site. Their source is retained for future use.
 
 ## Local development
 

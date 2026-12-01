@@ -1,17 +1,23 @@
 import { useEffect, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import SemvergeDemo from './demos/SemvergeDemo'
-
-const projects = [
+const experience = [
   {
-    number: '01',
-    title: 'SemVerge',
-    eyebrow: 'Release automation · Open source',
-    description: 'A GitHub Action for version selection, release readiness checks, release notes, and publication workflows.',
-    details: ['TypeScript', 'GitHub Action', 'Semantic versioning', 'Deterministic releases'],
-    link: 'https://github.com/EvanGribar/semverge',
-    linkLabel: 'Explore SemVerge',
-    visual: 'release',
+    company: 'The University of Alabama',
+    title: 'Undergraduate Teaching Assistant - MIS 200',
+    dates: 'Aug 2026 – Present',
+    description: 'Guide 100+ undergraduate students in management information systems, business processes, data analysis, and applied business technology. Collaborate with faculty and teaching staff to evaluate course materials, validate assignments and exams, and identify opportunities to improve the student learning experience. Translate technical and analytical concepts into practical business applications.',
+  },
+  {
+    company: 'Mystical Dream Travel',
+    title: 'Technology Strategy & Operations Intern',
+    dates: 'May 2026 – Present',
+    description: 'Evaluate business requirements, technology platforms, and digital improvement opportunities to enhance customer experience and operational efficiency. Contribute to technology strategy and implementation initiatives, including a website platform migration that improved usability and scalability while reducing annual provider costs by approximately 40%. Translate business needs into practical technology solutions that support long-term business objectives.',
+  },
+  {
+    company: 'Target',
+    title: 'Tech Consultant / On-Demand Team Member',
+    dates: 'May 2024 – Apr 2026',
+    description: 'Identify customer needs, evaluate consumer technology solutions, and provide recommendations based on product capabilities, budget constraints, and individual use cases. Communicate complex technical concepts and product trade-offs to customers with varying levels of technical experience. Collaborate across departments to support inventory management, fulfillment, customer experience, and operational efficiency in a high-volume retail environment.',
   },
 ]
 
@@ -35,7 +41,7 @@ export default function App() {
         <nav className="nav frame" aria-label="Primary navigation">
           <a className="monogram" href="#top" aria-label="Evan Gribar, home">EG<span>.</span></a>
           <div className={`nav-links ${menuOpen ? 'is-open' : ''}`} id="mobile-menu">
-            <a href="#work" onClick={() => setMenuOpen(false)}>Work</a>
+            <a href="#experience" onClick={() => setMenuOpen(false)}>Experience</a>
             <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
             <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
             <a href="https://github.com/EvanGribar" target="_blank" rel="noreferrer">GitHub <Arrow diagonal /></a>
@@ -53,30 +59,29 @@ export default function App() {
             <span>Evan</span><span className="hero-name-shift">Gribar<span className="hero-period">.</span></span>
           </motion.h1>
           <div className="hero-bottom">
-            <p>I'm an MIS student interested in product management, technology consulting, and building useful software.</p>
-            <a className="round-link" href="#work" aria-label="View selected work"><Arrow /></a>
+            <p>I'm an MIS student interested in product management, technology consulting, and business strategy.</p>
+            <a className="round-link" href="#experience" aria-label="View professional experience"><Arrow /></a>
           </div>
         </div>
-        <div className="hero-ticker" aria-hidden="true"><div>PRODUCT · ENGINEERING · OPERATIONS · PRODUCT · ENGINEERING · OPERATIONS ·</div></div>
+        <div className="hero-ticker" aria-hidden="true"><div>PRODUCT · TECHNOLOGY · STRATEGY · PRODUCT · TECHNOLOGY · STRATEGY ·</div></div>
       </header>
 
       <main id="main">
-        <section className="work-section frame" id="work">
+        <section className="work-section frame" id="experience">
           <div className="section-intro">
-            <p className="section-label">Selected work / 2026</p>
-            <h2>Selected<br /><em>work.</em></h2>
-            <p className="section-summary">A release automation project, alongside hands-on experience in business operations and technology.</p>
+            <p className="section-label">Professional experience</p>
+            <h2>Experience<br /><em>in practice.</em></h2>
+            <p className="section-summary">Hands-on experience in business technology, operations, customer experience, and technology strategy.</p>
           </div>
-          <div className="project-list">
-            {projects.map((project) => (
-              <article className="project" key={project.title}>
-                <div className="project-copy">
-                  <div className="project-meta"><span>{project.number}</span><span>{project.eyebrow}</span></div>
-                  <h3>{project.title}</h3><p>{project.description}</p>
-                  <ul>{project.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
-                  <a className="text-link" href={project.link} target="_blank" rel="noreferrer">{project.linkLabel} <Arrow diagonal /></a>
+          <div className="experience-list">
+            {experience.map((role) => (
+              <article className="experience-row" key={role.company}>
+                <div className="experience-meta">
+                  <p className="experience-date">{role.dates}</p>
+                  <h3>{role.company}</h3>
+                  <p className="experience-title">{role.title}</p>
                 </div>
-                <div className="project-visual project-demo" aria-label={`Illustrative demonstration of ${project.title}`}><span className="sr-only">Illustrative demonstration, not a live production run.</span><SemvergeDemo /></div>
+                <p className="experience-description">{role.description}</p>
               </article>
             ))}
           </div>
@@ -90,10 +95,8 @@ export default function App() {
             </div>
             <div className="about-copy">
               <p className="about-lead">I study Management Information Systems and Business Cyber Security at The University of Alabama. I'm pursuing opportunities in product management and technology consulting.</p>
-              <p>Alongside coursework, I've supported instruction, improved business websites and operations, and worked on large-team logistics. My side projects help me learn how software is designed, tested, and shipped.</p>
+              <p>Alongside coursework, I've supported instruction, evaluated technology solutions, improved digital operations, and advised customers on technology decisions. I'm interested in how organizations identify problems and turn business needs into practical solutions.</p>
               <div className="education-card"><span className="card-index">EDU / 01</span><div><strong>The University of Alabama</strong><span>Management Information Systems · Business Cyber Security minor</span><span>2025–present · Planning to transfer to Pitt Business in Fall 2027</span></div></div>
-              <div className="education-card"><span className="card-index">EXP / 01</span><div><strong>Mystical Dream Travel</strong><span>Digital Operations &amp; Project Strategy Intern · Summer 2026</span><span>Website improvement, mobile experience, and business operations</span></div></div>
-              <div className="education-card"><span className="card-index">EXP / 02</span><div><strong>University of Alabama</strong><span>MIS 200 Teaching Assistant · Fall 2026</span><span>Supported coursework and assignment review for approximately 120 students</span></div></div>
               <div className="education-card"><span className="card-index">LDR / 01</span><div><strong>Million Dollar Band</strong><span>Band Manager · 2025–2026</span><span>Logistics support for a 400+ member organization</span></div></div>
             </div>
           </div>

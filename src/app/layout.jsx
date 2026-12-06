@@ -11,10 +11,9 @@ export const metadata = {
   metadataBase: new URL(url),
   title,
   description,
-  icons: { icon: { url: '/favicon.svg', type: 'image/svg+xml' } },
   alternates: { canonical: url },
-  openGraph: { title, description: social, type: 'website', url, images: ['/og.png'] },
-  twitter: { card: 'summary_large_image', title, description: social, images: ['/og.png'] },
+  openGraph: { title, description: social, type: 'website', url },
+  twitter: { card: 'summary_large_image', title, description: social },
 }
 
 export const viewport = {

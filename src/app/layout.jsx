@@ -1,5 +1,6 @@
 import '@ui-sdk/core/web.css'
 import '../index.css'
+import { SpeedInsights } from '@vercel/speed-insights/next'
 
 const title = 'Evan Gribar | Business & Technology'
 const description = 'Evan Gribar is an MIS student interested in product management, technology consulting, and business strategy.'
@@ -40,7 +41,10 @@ export default function RootLayout({ children }) {
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link rel="stylesheet" href={font} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <SpeedInsights />
+      </body>
     </html>
   )
 }

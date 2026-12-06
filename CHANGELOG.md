@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1](https://github.com/EvanGribar/Evan-Gribar-Portfolio/compare/v1.1.0...v1.1.1) (2026-12-06)
+
+
+### Bug Fixes
+
+* restore Codex authoring skills and add portfolio CI ([530c4ff](https://github.com/EvanGribar/Evan-Gribar-Portfolio/commit/530c4ffec9f44fdfddf65bec93589a32b888bf1f))
+
 ## [1.1.0] - 2026-08-04
 
 ### Features

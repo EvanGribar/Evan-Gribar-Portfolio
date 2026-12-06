@@ -21,3 +21,10 @@ npm run build
 ```
 
 Deploy with the Vite preset on Vercel (output: `dist/`). A separate `npm run build:gh` command supports GitHub Pages. Visual demo source lives under `src/demos/` and `src/stageshow/`; authoring tools under `.agents/skills/` (Codex) and `.claude/skills/` (Claude) are not runtime dependencies.
+
+## Releases
+
+Use Conventional Commit titles for squash merges into `main`. Release Please
+opens or updates a release pull request when there are changes such as `fix:`
+(patch), `feat:` (minor), or `feat!:` (major). Merging that pull request publishes
+a version tag and GitHub release with the updated changelog.

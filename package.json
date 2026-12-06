@@ -17,6 +17,7 @@
     "test": "vitest"
   },
   "dependencies": {
+    "@vercel/speed-insights": "^2.1.1",
     "framer-motion": "^12.27.5",
     "lucide-react": "^0.468.0",
     "react": "^19.2.0",

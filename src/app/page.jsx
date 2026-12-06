@@ -15,6 +15,15 @@ export default function Portfolio() {
         <h1>Evan Gribar</h1>
         <p className="location">Pittsburgh, PA</p>
         <span className="paper-plane" aria-hidden="true" />
+        <span className="figure-stage" aria-hidden="true">
+          <span className="margin-figure">
+            <span className="figure-head" />
+            <span className="figure-body" />
+            <span className="figure-arm" />
+            <span className="figure-leg far" />
+            <span className="figure-leg near" />
+          </span>
+        </span>
       </header>
 
       <main id="main" tabIndex={-1}>

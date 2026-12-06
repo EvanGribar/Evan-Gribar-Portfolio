@@ -12,14 +12,16 @@ import { ChevronDown } from 'lucide-react'
 const experience = [
   {
     company: 'The University of Alabama',
-    title: 'MIS 200 Teaching Assistant',
+    title: 'Teaching Assistant',
+    detailTitle: 'Undergraduate Teaching Assistant (MIS 200)',
     years: '2026 – Present',
     dates: 'Aug 2026 – Present',
     description: 'Guide 100+ undergraduate students in management information systems, business processes, data analysis, and applied business technology. Collaborate with faculty and teaching staff to evaluate course materials, validate assignments and exams, and identify opportunities to improve the student learning experience. Translate technical and analytical concepts into practical business applications.',
   },
   {
     company: 'Mystical Dream Travel',
-    title: 'Tech Strategy & Operations Intern',
+    title: 'Tech Strategy & Ops Intern',
+    detailTitle: 'Technology Strategy & Operations Intern',
     years: '2026 – Present',
     dates: 'May 2026 – Present',
     description: 'Evaluate business requirements, technology platforms, and digital improvement opportunities to enhance customer experience and operational efficiency. Contribute to technology strategy and implementation initiatives, including a website platform migration that improved usability and scalability while reducing annual provider costs by approximately 40%. Translate business needs into practical technology solutions that support long-term business objectives.',
@@ -36,7 +38,7 @@ const experience = [
 export default function Experience() {
   return (
     <Accordion className="experience" aria-label="Professional experience" multiple hiddenUntilFound>
-      {experience.map(({ company, title, years, dates, description }) => (
+      {experience.map(({ company, title, detailTitle, years, dates, description }) => (
         <AccordionItem key={company} value={company}>
           <AccordionHeader className="role-heading">
             <AccordionTrigger className="role-trigger">
@@ -51,7 +53,11 @@ export default function Experience() {
             </AccordionTrigger>
           </AccordionHeader>
           <AccordionPanel className="role-panel">
-            <div className="role-detail"><p className="entry-date">{dates}</p><p>{description}</p></div>
+            <div className="role-detail">
+              <p className="entry-date">{dates}</p>
+              {detailTitle && <p>{detailTitle}</p>}
+              <p>{description}</p>
+            </div>
           </AccordionPanel>
         </AccordionItem>
       ))}

@@ -1,18 +1,14 @@
 import js from '@eslint/js'
 import globals from 'globals'
-import reactHooks from 'eslint-plugin-react-hooks'
-import reactRefresh from 'eslint-plugin-react-refresh'
+import nextVitals from 'eslint-config-next/core-web-vitals'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist', '.vite', 'src/components/Background3D.jsx', 'src/components/Cursor.jsx']),
+  globalIgnores(['.claude', '.agents', 'src/stageshow', '.next', 'out', 'dist', 'next-env.d.ts', 'src/components/Background3D.jsx', 'src/components/Cursor.jsx']),
+  ...nextVitals,
   {
     files: ['**/*.{js,jsx}'],
-    extends: [
-      js.configs.recommended,
-      reactHooks.configs.flat.recommended,
-      reactRefresh.configs.vite,
-    ],
+    extends: [js.configs.recommended],
     languageOptions: {
       ecmaVersion: 2020,
       globals: {

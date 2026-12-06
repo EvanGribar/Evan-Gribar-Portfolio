@@ -31,3 +31,8 @@ dist-ssr
 # Unused duplicate authoring skill copies (Codex .agents and Claude .claude retained)
 .kiro/
 .openhands/
+
+# Next.js
+.next/
+out/
+next-env.d.ts

@@ -1,3 +1,5 @@
+'use client'
+
 import { useEffect, useId, useRef, useState } from 'react'
 import { profile, work, education, leadership, elsewhere } from './content.js'
 

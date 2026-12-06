@@ -161,7 +161,7 @@ html:not(.seen) .rule { animation: draw-rule 0.9s var(--open) 0.12s both; }
 .when { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.1875rem var(--pad) 0; color: var(--dim); font-variant-numeric: tabular-nums; white-space: nowrap; transition: color 0.2s ease; }
 
 @media (hover: hover) {
-  .line:has(.hit:not(.is-static):hover) :is(.comma, .note, .when, .plus) { color: var(--ink); }
+  .line:is(:has(.hit:not(.is-static):hover), :has(> .hit.is-static):hover) :is(.comma, .note, .when, .plus) { color: var(--ink); }
 }
 .line:has(.hit:focus-visible) :is(.comma, .note, .when, .plus) { color: var(--ink); }
 li[data-open] > .line :is(.comma, .note) { color: var(--ink); }

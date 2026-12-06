@@ -15,7 +15,7 @@ export const profile = {
 export const work = [
   {
     name: 'The University of Alabama',
-    note: 'Teaching Assistant, MIS 200',
+    note: 'MIS 200 TA',
     when: 'Aug 2026 – Present',
     detail: [
       'Guide 100+ undergraduate students in management information systems, business processes, data analysis, and applied business technology.',
@@ -24,7 +24,7 @@ export const work = [
   },
   {
     name: 'Mystical Dream Travel',
-    note: 'Technology Strategy & Operations Intern',
+    note: 'Technology Intern',
     when: 'May 2026 – Present',
     detail: [
       'Evaluate business requirements, technology platforms, and digital improvement opportunities to enhance customer experience and operational efficiency.',
@@ -45,7 +45,7 @@ export const work = [
 export const education = [
   {
     name: 'The University of Alabama',
-    note: 'Management Information Systems',
+    note: 'MIS',
     when: '2025 – Present',
     children: [
       { name: 'Business Cyber Security', note: 'minor' },

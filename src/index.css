@@ -169,6 +169,8 @@ html:not(.seen) .rule { animation: draw-rule 0.9s var(--open) 0.12s both; }
 
 .line { position: relative; display: flex; align-items: flex-start; justify-content: space-between; column-gap: 1rem; }
 .hit { position: static; display: inline-block; padding: 0.1875rem var(--pad); border-radius: 3px; text-wrap: pretty; }
+/* rows stay on one line; a note that outgrows the column ends in an ellipsis instead of wrapping */
+.line > .hit { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hit:not(.is-static)::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: 5px; }
 .hit:focus-visible { outline: none; }
 .hit:focus-visible::after { outline: 2px solid var(--focus); outline-offset: -2px; }
@@ -214,6 +216,7 @@ li .drop-inner > p + p { padding-top: 0; }
   .group + .group { margin-top: 2rem; }
   .group h2 { padding: 0 0 0.5rem; }
   .hit { display: block; padding-block: 0.25rem; }
+  .line > .hit { white-space: normal; }
   .name { display: block; padding-right: 8rem; }
   .comma { display: none; }
   .note { display: block; }

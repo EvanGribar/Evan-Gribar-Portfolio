@@ -20,7 +20,7 @@ npm run lint
 npm run build
 ```
 
-Deploy with the Vite preset on Vercel (output: `dist/`). A separate `npm run build:gh` command supports GitHub Pages. Visual demo source lives under `src/demos/` and `src/stageshow/`; authoring tools under `.agents/skills/` (Codex) and `.claude/skills/` (Claude) are not runtime dependencies.
+The site is a Next.js app (App Router, `src/app/`) deployed on Vercel; `vercel.json` sets the Next.js framework preset. UI components come from [ui-sdk](https://ui-sdk.dev); see `AGENTS.md` before using it. Visual demo source lives under `src/demos/` and `src/stageshow/`; authoring tools under `.agents/skills/` (Codex) and `.claude/skills/` (Claude) are not runtime dependencies.
 
 ## Releases
 

@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&display=swap');
-
 /* ---------- Tokens ---------- */
 
 :root {
@@ -85,6 +83,22 @@ html:not(.seen) [data-in] {
   animation-delay: calc(var(--i, 0) * 38ms + 60ms);
 }
 
+/* ---------- ui-sdk parts ----------
+   web.css gives ui-sdk parts a default look in its own cascade layer. This
+   site draws its own, so these zero-specificity rules take back what web.css
+   sets and the site's rules don't, and the rules below style the parts. */
+
+:where(.hit, .more, .copy)[data-slot] {
+  display: inline-block; align-items: normal; justify-content: normal; gap: normal;
+  width: auto; height: auto; min-height: 0; border-radius: 0;
+  white-space: normal; user-select: auto;
+}
+:where(.hit, .more, .copy)[data-slot]:hover { background: none; }
+:where(.hit, .more)[data-slot]::before { content: none; }
+:where(.more)[data-slot]::after { content: none; }
+:where(.hit)[data-slot]::after { width: auto; height: auto; background: none; mask: none; rotate: none; flex-shrink: initial; }
+:where(.drop)[data-slot] { color: inherit; font-size: inherit; line-height: inherit; }
+
 /* ---------- Header ---------- */
 
 .head { position: relative; display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
@@ -111,23 +125,26 @@ html:not(.seen) .rule { animation: draw-rule 0.9s var(--open) 0.12s both; }
 }
 .bio .drop-inner > p { max-width: 32rem; padding-top: 0.75rem; color: var(--dim); text-wrap: pretty; }
 
-/* ---------- Drop (accordion) ---------- */
+/* ---------- Drop (ui-sdk CollapsiblePanel) ---------- */
 
+/* The panel mounts when it opens and unmounts once it has closed. ui-sdk marks
+   its first frame with data-starting-style and its close with
+   data-ending-style, and waits for these transitions before unmounting. */
 .drop {
   --edge: 0px;
   display: grid;
-  grid-template-rows: 0fr;
-  visibility: hidden;
+  grid-template-rows: 1fr;
   overflow-anchor: none;
   mask-image: linear-gradient(to top, transparent, #000 var(--edge));
-  transition: grid-template-rows 0.36s var(--close), --edge 0.24s, visibility 0.36s;
+  transition: grid-template-rows 0.5s var(--open), --edge 0.24s;
 }
-.drop[data-open] { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 0.5s var(--open), --edge 0.24s, visibility 0s; }
-.drop[data-moving] { --edge: 1.5rem; transition-duration: 0.36s, 60ms, 0.36s; }
-.drop[data-open][data-moving] { transition-duration: 0.5s, 60ms, 0s; }
+.drop:is([data-starting-style], [data-ending-style]) { grid-template-rows: 0fr; }
+.drop[data-ending-style] { transition-timing-function: var(--close); transition-duration: 0.36s, 60ms; }
+.drop[data-moving] { --edge: 1.5rem; transition-duration: 0.5s, 60ms; }
+.drop[data-moving][data-ending-style] { transition-duration: 0.36s, 60ms; }
 .drop-inner { min-height: 0; overflow: hidden; }
-.drop-inner > p { opacity: 0; transition: opacity 0.12s; }
-.drop[data-open] .drop-inner > p { opacity: 1; transition: opacity 0.4s ease calc(0.08s + var(--n, 0) * 70ms); }
+.drop-inner > p { opacity: 1; transition: opacity 0.4s ease calc(0.08s + var(--n, 0) * 70ms); }
+.drop:is([data-starting-style], [data-ending-style]) .drop-inner > p { opacity: 0; transition: opacity 0.12s; }
 @property --edge { syntax: '<length>'; inherits: false; initial-value: 0px; }
 
 /* ---------- Groups ---------- */

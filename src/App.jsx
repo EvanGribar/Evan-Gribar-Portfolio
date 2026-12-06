@@ -1,35 +1,38 @@
-import { useEffect, useId, useRef, useState } from 'react'
+'use client'
+
+import { useEffect, useRef, useState } from 'react'
+import { Button } from '@ui-sdk/react/button'
+import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from '@ui-sdk/react/collapsible'
+import { Separator } from '@ui-sdk/react/separator'
 import { profile, work, education, leadership, elsewhere } from './content.js'
 
 const SEEN_KEY = 'eg-seen'
 
-/* ---------- Drop: height animates via grid rows (0fr -> 1fr) ---------- */
+/* ---------- Drop: a ui-sdk Collapsible whose panel animates via grid rows ---------- */
 
-function Drop({ open, id, children }) {
-  const ref = useRef(null)
-  const first = useRef(true)
+// While the height is changing, the panel's bottom edge is feathered with a
+// mask, so the text appears to slide out from under a soft fold instead of a
+// hard clip. `moving` covers the whole open or close, start to finish.
+function useDrop() {
+  const [open, setOpen] = useState(false)
+  const [moving, setMoving] = useState(false)
+  return {
+    root: {
+      open,
+      onOpenChange: (next) => { setOpen(next); setMoving(true) },
+      onOpenChangeComplete: () => setMoving(false),
+    },
+    panel: { className: 'drop', 'data-moving': moving ? '' : undefined },
+  }
+}
 
-  // While the height is changing, feather the bottom edge with a mask so the
-  // text appears to slide out from under a soft fold instead of a hard clip.
-  useEffect(() => {
-    if (first.current) { first.current = false; return }
-    const el = ref.current
-    if (!el) return
-    el.setAttribute('data-moving', '')
-    const done = (event) => {
-      if (event.target === el && event.propertyName === 'grid-template-rows') el.removeAttribute('data-moving')
-    }
-    const fallback = setTimeout(() => el.removeAttribute('data-moving'), 700)
-    el.addEventListener('transitionend', done)
-    return () => { clearTimeout(fallback); el.removeEventListener('transitionend', done) }
-  }, [open])
-
+function DropPanel({ panel, children }) {
   return (
-    <div ref={ref} className="drop" id={id} data-open={open ? '' : undefined} inert={!open}>
+    <CollapsiblePanel {...panel}>
       <div className="drop-inner">
         {children}
       </div>
-    </div>
+    </CollapsiblePanel>
   )
 }
 
@@ -109,20 +112,19 @@ function When({ children }) {
 }
 
 function ExpandRow({ item }) {
-  const [open, setOpen] = useState(false)
-  const id = useId()
+  const { root, panel } = useDrop()
   return (
-    <li data-open={open ? '' : undefined}>
+    <Collapsible {...root} render={<li />}>
       <div className="line">
-        <button type="button" className="hit" aria-expanded={open} aria-controls={id} onClick={() => setOpen((v) => !v)}>
+        <CollapsibleTrigger className="hit">
           <Label name={item.name} note={item.note} trailing={<Plus />} />
-        </button>
+        </CollapsibleTrigger>
         <When>{item.when}</When>
       </div>
-      <Drop open={open} id={id}>
+      <DropPanel panel={panel}>
         {item.detail.map((text, n) => <p key={n} style={{ '--n': n }}>{text}</p>)}
-      </Drop>
-    </li>
+      </DropPanel>
+    </Collapsible>
   )
 }
 
@@ -165,11 +167,11 @@ function CopyButton({ value }) {
     }
   }
   return (
-    <button type="button" className="when copy" onClick={copy} data-copied={copied ? '' : undefined}>
+    <Button className="when copy" onClick={copy} pendingAnnouncement="" data-copied={copied ? '' : undefined}>
       <span className="swap" aria-hidden={copied}>Copy</span>
       <span className="swap" aria-hidden={!copied}>Copied</span>
       <span className="sr-only" aria-live="polite">{copied ? 'Email address copied' : ''}</span>
-    </button>
+    </Button>
   )
 }
 
@@ -229,21 +231,20 @@ function LocalTime() {
 }
 
 function Bio() {
-  const [open, setOpen] = useState(false)
-  const id = useId()
+  const { root, panel } = useDrop()
   return (
-    <section className="bio" data-in style={{ '--i': 1 }}>
+    <Collapsible {...root} render={<section />} className="bio" data-in style={{ '--i': 1 }}>
       <p>
         {profile.intro}{' '}
-        <button type="button" className="more" aria-expanded={open} aria-controls={id} onClick={() => setOpen((v) => !v)}>
+        <CollapsibleTrigger className="more">
           <span>More</span>
           <span className="knob" aria-hidden="true"><i /></span>
-        </button>
+        </CollapsibleTrigger>
       </p>
-      <Drop open={open} id={id}>
+      <DropPanel panel={panel}>
         {profile.more.map((text, n) => <p key={n} style={{ '--n': n }}>{text}</p>)}
-      </Drop>
-    </section>
+      </DropPanel>
+    </Collapsible>
   )
 }
 
@@ -263,7 +264,7 @@ export default function App() {
       <a className="skip-link" href="#main">Skip to content</a>
       <main className="home" id="main">
         <header className="head" data-in style={{ '--i': 0 }}>
-          <span className="rule" aria-hidden="true" />
+          <Separator decorative className="rule" />
           <h1>{profile.name}</h1>
           <LocalTime />
         </header>

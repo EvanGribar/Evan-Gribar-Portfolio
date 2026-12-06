@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Button } from '@ui-sdk/react/button'
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from '@ui-sdk/react/collapsible'
 import { Separator } from '@ui-sdk/react/separator'
@@ -34,57 +34,6 @@ function DropPanel({ panel, children }) {
       </div>
     </CollapsiblePanel>
   )
-}
-
-/* ---------- Glide: one highlight that slides between hovered rows ---------- */
-
-function useGlide() {
-  const listRef = useRef(null)
-  const markRef = useRef(null)
-
-  useEffect(() => {
-    const list = listRef.current
-    const mark = markRef.current
-    if (!list || !mark || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
-
-    let visible = false
-    const place = (line) => {
-      const box = list.getBoundingClientRect()
-      const r = line.getBoundingClientRect()
-      mark.style.setProperty('--y', `${r.top - box.top}px`)
-      mark.style.setProperty('--h', `${r.height}px`)
-    }
-    const over = (event) => {
-      const line = event.target.closest('.line')
-      if (!line || !list.contains(line)) return
-      if (!visible) {
-        // Appear in place, then glide from there on.
-        mark.setAttribute('data-instant', '')
-        place(line)
-        mark.getBoundingClientRect()
-        mark.removeAttribute('data-instant')
-        mark.setAttribute('data-on', '')
-        visible = true
-      } else {
-        place(line)
-      }
-    }
-    const leave = () => { mark.removeAttribute('data-on'); visible = false }
-    const blur = (event) => { if (!list.contains(event.relatedTarget)) leave() }
-
-    list.addEventListener('pointerover', over)
-    list.addEventListener('pointerleave', leave)
-    list.addEventListener('focusin', over)
-    list.addEventListener('focusout', blur)
-    return () => {
-      list.removeEventListener('pointerover', over)
-      list.removeEventListener('pointerleave', leave)
-      list.removeEventListener('focusin', over)
-      list.removeEventListener('focusout', blur)
-    }
-  }, [])
-
-  return { listRef, markRef }
 }
 
 /* ---------- Rows ---------- */
@@ -190,12 +139,10 @@ function LinkRow({ item }) {
 }
 
 function Group({ label, index, children }) {
-  const { listRef, markRef } = useGlide()
   return (
     <section className="group" data-in style={{ '--i': index }} aria-labelledby={`g-${label}`}>
       <h2 id={`g-${label}`}>{label}</h2>
-      <div className="list" ref={listRef}>
-        <span className="mark" ref={markRef} aria-hidden="true" />
+      <div className="list">
         <ul>{children}</ul>
       </div>
     </section>

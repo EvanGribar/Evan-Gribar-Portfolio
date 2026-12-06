@@ -4,11 +4,31 @@ export const profile = {
   name: 'Evan Gribar',
   location: 'Pittsburgh, PA',
   timeZone: 'America/New_York',
+  // Used for the weather in the header status. Latitude, longitude.
+  coords: [40.4406, -79.9959],
   intro:
     "I'm an MIS student at The University of Alabama, interested in product management, technology consulting, and business strategy.",
   more: [
     "I study Management Information Systems with a minor in Business Cyber Security, and I'm pursuing opportunities in product management and technology consulting.",
     "Alongside coursework, I've supported instruction, evaluated technology solutions, improved digital operations, and advised customers on technology decisions. I'm interested in how organizations identify problems and turn business needs into practical solutions.",
+  ],
+}
+
+// The top-right of the header cycles through these, one at a time.
+// Reorder, edit or remove them freely. Keep each one short (about 24
+// characters or less) so it fits on a phone. Kinds:
+//   { kind: 'time' }                 the place and local time, from profile
+//   { kind: 'weather', label }       the weather at profile.coords (Open-Meteo,
+//                                    free, no key); left out if it can't load
+//   { label, text }                  any short line; label is optional
+// hold is how long an item stays, in ms.
+export const status = {
+  hold: 3600,
+  items: [
+    { kind: 'time', hold: 6000 },
+    { kind: 'weather', label: 'Outside' },
+    { label: 'Now', text: 'MIS 200 TA' },
+    { text: 'Roll Tide' },
   ],
 }
 

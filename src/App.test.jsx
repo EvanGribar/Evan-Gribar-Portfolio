@@ -1,6 +1,7 @@
-import { beforeAll, expect, test } from 'vitest'
-import { render, screen, fireEvent } from '@testing-library/react'
+import { beforeAll, expect, test, vi } from 'vitest'
+import { render, screen, fireEvent, act } from '@testing-library/react'
 import App from './App.jsx'
+import { describeWeather } from './lib/weather.js'
 
 beforeAll(() => {
   window.matchMedia = window.matchMedia || (() => ({ matches: false, addEventListener() {}, removeEventListener() {} }))
@@ -28,4 +29,27 @@ test('bio toggle reveals more about Evan', () => {
   const more = screen.getByRole('button', { name: /MIS student/ })
   fireEvent.click(more)
   expect(more).toHaveAttribute('aria-expanded', 'true')
+})
+
+test('header status cycles through the items, skipping weather that fails to load', async () => {
+  vi.useFakeTimers()
+  const fetchSpy = vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('offline'))
+  try {
+    const { container } = render(<App />)
+    const showing = () => container.querySelector('.status-item[data-active]').textContent
+    await act(async () => { vi.advanceTimersByTime(300) })
+    expect(showing()).toMatch(/Pittsburgh, PA/)
+    await act(async () => { vi.advanceTimersByTime(6000) })
+    expect(showing()).toMatch(/MIS 200 TA/)
+    expect(container.querySelectorAll('.status-item:not([aria-hidden])')).toHaveLength(1)
+  } finally {
+    fetchSpy.mockRestore()
+    vi.useRealTimers()
+  }
+})
+
+test('weather reads as a short line', () => {
+  expect(describeWeather(37.6, 3)).toBe('38°F, cloudy')
+  expect(describeWeather(70, 1234)).toBe('70°F')
+  expect(describeWeather(undefined, 0)).toBe(null)
 })

@@ -71,9 +71,9 @@ export const education = [
     name: 'The University of Alabama',
     note: 'MIS',
     when: '2025 – Present',
-    children: [
-      { name: 'Business Cyber Security', note: 'minor' },
-      { name: 'Pitt Business', note: 'planned transfer', when: 'Fall 2027' },
+    detail: [
+      'Management Information Systems major with a minor in Business Cyber Security.',
+      'Planning to transfer to Pitt Business in Fall 2027.',
     ],
   },
 ]
@@ -88,7 +88,8 @@ export const leadership = [
 ]
 
 export const elsewhere = [
-  { name: 'Email', note: 'ewgribar@crimson.ua.edu', href: 'mailto:ewgribar@crimson.ua.edu', copy: 'ewgribar@crimson.ua.edu' },
+  { name: 'Email', note: 'evangribar@icloud.com', href: 'mailto:evangribar@icloud.com', copy: 'evangribar@icloud.com' },
   { name: 'LinkedIn', note: 'in/evangribar', href: 'https://www.linkedin.com/in/evangribar/' },
   { name: 'GitHub', note: '@EvanGribar', href: 'https://github.com/EvanGribar' },
+  { name: 'X', note: '@evangribar', href: 'https://x.com/evangribar' },
 ]

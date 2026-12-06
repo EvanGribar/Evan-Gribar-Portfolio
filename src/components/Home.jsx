@@ -1,0 +1,49 @@
+'use client'
+
+import { useEffect } from 'react'
+import { Separator } from '@ui-sdk/react/separator'
+import { profile, work, education, leadership, elsewhere } from '../content.js'
+import { SEEN_KEY } from '../lib/entrance.js'
+import Bio from './Bio.jsx'
+import Status from './Status.jsx'
+import { ExpandRow, Group, LinkRow } from './Rows.jsx'
+
+export default function Home() {
+  useEffect(() => {
+    const t = setTimeout(() => {
+      try { sessionStorage.setItem(SEEN_KEY, '1') } catch { /* storage may be blocked */ }
+    }, 1200)
+    return () => clearTimeout(t)
+  }, [])
+
+  return (
+    <div className="frame">
+      <a className="skip-link" href="#main">Skip to content</a>
+      <main className="home" id="main">
+        <header className="head" data-in style={{ '--i': 0 }}>
+          <Separator decorative className="rule" />
+          <h1>{profile.name}</h1>
+          <Status />
+        </header>
+
+        <Bio />
+
+        <Group label="Work" index={3}>
+          {work.map((item) => <ExpandRow key={item.name} item={item} />)}
+        </Group>
+
+        <Group label="Education" index={5}>
+          {education.map((item) => <ExpandRow key={item.name} item={item} />)}
+        </Group>
+
+        <Group label="Leadership" index={7}>
+          {leadership.map((item) => <ExpandRow key={item.name} item={item} />)}
+        </Group>
+
+        <Group label="Elsewhere" index={9}>
+          {elsewhere.map((item) => <LinkRow key={item.name} item={item} />)}
+        </Group>
+      </main>
+    </div>
+  )
+}

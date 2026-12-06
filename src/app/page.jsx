@@ -1,10 +1,5 @@
-import App from '../App.jsx'
-import ErrorBoundary from '../components/ErrorBoundary.jsx'
+import Home from '../components/Home.jsx'
 
 export default function Page() {
-  return (
-    <ErrorBoundary>
-      <App />
-    </ErrorBoundary>
-  )
+  return <Home />
 }

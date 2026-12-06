@@ -64,7 +64,7 @@ export const leadership = [
 ]
 
 export const elsewhere = [
-  { name: 'Email', note: 'ewgribar@crimson.ua.edu', href: 'mailto:ewgribar@crimson.ua.edu', copy: 'ewgribar@crimson.ua.edu' },
+  { name: 'Email', note: 'evangribar@icloud.com', href: 'mailto:evangribar@icloud.com', copy: 'evangribar@icloud.com' },
   { name: 'LinkedIn', note: 'in/evangribar', href: 'https://www.linkedin.com/in/evangribar/' },
   { name: 'GitHub', note: '@EvanGribar', href: 'https://github.com/EvanGribar' },
   { name: 'X', note: '@evangribar', href: 'https://x.com/evangribar' },

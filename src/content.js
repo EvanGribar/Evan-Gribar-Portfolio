@@ -17,7 +17,6 @@ export const work = [
     name: 'The University of Alabama',
     note: 'Teaching Assistant, MIS 200',
     when: 'Aug 2026 – Present',
-    current: true,
     detail: [
       'Guide 100+ undergraduate students in management information systems, business processes, data analysis, and applied business technology.',
       'Collaborate with faculty and teaching staff to evaluate course materials, validate assignments and exams, and identify opportunities to improve the student learning experience. Translate technical and analytical concepts into practical business applications.',
@@ -27,7 +26,6 @@ export const work = [
     name: 'Mystical Dream Travel',
     note: 'Technology Strategy & Operations Intern',
     when: 'May 2026 – Present',
-    current: true,
     detail: [
       'Evaluate business requirements, technology platforms, and digital improvement opportunities to enhance customer experience and operational efficiency.',
       'Contributed to a website platform migration that improved usability and scalability while reducing annual provider costs by approximately 40%. Translate business needs into practical technology solutions that support long-term business objectives.',

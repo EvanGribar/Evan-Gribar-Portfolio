@@ -103,14 +103,9 @@ function Label({ name, note, trailing = null }) {
   )
 }
 
-function When({ children, current }) {
+function When({ children }) {
   if (!children) return null
-  return (
-    <span className="when">
-      {current && <span className="live" aria-label="Current role" role="img" />}
-      {children}
-    </span>
-  )
+  return <span className="when">{children}</span>
 }
 
 function ExpandRow({ item }) {
@@ -122,7 +117,7 @@ function ExpandRow({ item }) {
         <button type="button" className="hit" aria-expanded={open} aria-controls={id} onClick={() => setOpen((v) => !v)}>
           <Label name={item.name} note={item.note} trailing={<Plus />} />
         </button>
-        <When current={item.current}>{item.when}</When>
+        <When>{item.when}</When>
       </div>
       <Drop open={open} id={id}>
         {item.detail.map((text, n) => <p key={n} style={{ '--n': n }}>{text}</p>)}
@@ -186,7 +181,7 @@ function LinkRow({ item }) {
         <a className="hit" href={item.href} {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}>
           <Label name={item.name} note={item.note} />
         </a>
-        {item.copy ? <CopyButton value={item.copy} /> : <span className="when arrow" aria-hidden="true">↗</span>}
+        {item.copy && <CopyButton value={item.copy} />}
       </div>
     </li>
   )
@@ -215,31 +210,19 @@ function LocalTime() {
       setNow(new Date())
       timer = setTimeout(tick, 60000 - (Date.now() % 60000) + 50)
     }
-    // A short delay lets the header settle first, then the time fades in
-    // and the ring draws to how much of the local day has passed.
+    // A short delay lets the header settle first, then the time fades in.
     const start = setTimeout(tick, 250)
     return () => { clearTimeout(start); clearTimeout(timer) }
   }, [])
 
-  let label = ''
-  let fraction = 0
-  if (now) {
-    label = new Intl.DateTimeFormat('en-US', { timeZone: profile.timeZone, hour: 'numeric', minute: '2-digit' }).format(now)
-    const parts = new Intl.DateTimeFormat('en-US', { timeZone: profile.timeZone, hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(now)
-    const h = Number(parts.find((p) => p.type === 'hour').value)
-    const m = Number(parts.find((p) => p.type === 'minute').value)
-    fraction = (h * 60 + m) / 1440
-  }
-  const circumference = 37.7
+  const label = now
+    ? new Intl.DateTimeFormat('en-US', { timeZone: profile.timeZone, hour: 'numeric', minute: '2-digit' }).format(now)
+    : ''
 
   return (
     <span className="time" data-on={now ? '' : undefined} title={`Local time in ${profile.location}`}>
       <span className="place">{profile.location}</span>
-      <svg className="ring" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
-        <circle cx="8" cy="8" r="6" />
-        <circle cx="8" cy="8" r="6" style={{ strokeDashoffset: circumference * (1 - fraction) }} />
-      </svg>
-      <span className="sr-only">Local time </span>
+      <span className="sr-only">, local time </span>
       <time>{label}</time>
     </span>
   )
@@ -302,10 +285,6 @@ export default function App() {
         <Group label="Elsewhere" index={9}>
           {elsewhere.map((item) => <LinkRow key={item.name} item={item} />)}
         </Group>
-
-        <footer className="foot" data-in style={{ '--i': 11 }}>
-          © {new Date().getFullYear()} {profile.name}
-        </footer>
       </main>
     </div>
   )

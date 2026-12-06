@@ -167,7 +167,7 @@ html:not(.seen) .rule { animation: draw-rule 0.9s var(--open) 0.12s both; }
 .hit { position: static; display: inline-block; padding: 0.1875rem var(--pad); border-radius: 3px; text-wrap: pretty; }
 /* rows stay on one line; a note that outgrows the column ends in an ellipsis instead of wrapping */
 .line > .hit { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.hit:not(.is-static)::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: 5px; }
+.hit::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: 5px; }
 .hit:focus-visible { outline: none; }
 .hit:focus-visible::after { outline: 2px solid var(--focus); outline-offset: -2px; }
 .name { color: var(--ink); }
@@ -175,7 +175,7 @@ html:not(.seen) .rule { animation: draw-rule 0.9s var(--open) 0.12s both; }
 .when { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.1875rem var(--pad) 0; color: var(--dim); font-variant-numeric: tabular-nums; white-space: nowrap; transition: color 0.2s ease; }
 
 @media (hover: hover) {
-  .line:is(:has(.hit:not(.is-static):hover), :has(> .hit.is-static):hover) :is(.comma, .note, .when, .plus) { color: var(--ink); }
+  .line:has(.hit:hover) :is(.comma, .note, .when, .plus) { color: var(--ink); }
 }
 .line:has(.hit:focus-visible) :is(.comma, .note, .when, .plus) { color: var(--ink); }
 li[data-open] > .line :is(.comma, .note) { color: var(--ink); }
@@ -187,11 +187,6 @@ li[data-open] .plus { transform: rotate(45deg); color: var(--ink); }
 /* expanded detail under a row */
 li .drop-inner > p { padding: 0.125rem var(--pad) 0.625rem; max-width: 30rem; color: var(--dim); text-wrap: pretty; }
 li .drop-inner > p + p { padding-top: 0; }
-
-/* nested rows ("made") with an L-shaped connector */
-.made { padding-left: 1rem; }
-.made li { position: relative; }
-.made li::before { content: ''; position: absolute; top: 0.25rem; left: calc(1px - 0.625rem); width: 0.375rem; height: 0.625rem; border: solid var(--faint); border-width: 0 0 1px 1px; }
 
 /* copy button */
 .copy { position: relative; z-index: 2; display: inline-grid; justify-items: end; border-radius: 3px; }
@@ -218,8 +213,6 @@ li .drop-inner > p + p { padding-top: 0; }
   .comma { display: none; }
   .note { display: block; }
   .when { position: absolute; top: 0; right: 0; padding-top: 0.25rem; }
-  .made { padding-left: 0.875rem; }
-  .made li::before { top: 0.375rem; left: -0.75rem; }
   li .drop-inner > p { padding-top: 0.25rem; }
 }
 

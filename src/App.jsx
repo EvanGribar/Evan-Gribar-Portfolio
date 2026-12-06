@@ -71,29 +71,6 @@ function ExpandRow({ item }) {
   )
 }
 
-function PlainRow({ item }) {
-  return (
-    <li>
-      <div className="line">
-        <span className="hit is-static"><Label name={item.name} note={item.note} /></span>
-        <When>{item.when}</When>
-      </div>
-      {item.children && (
-        <ul className="made">
-          {item.children.map((child) => (
-            <li key={child.name}>
-              <div className="line">
-                <span className="hit is-static"><Label name={child.name} note={child.note} /></span>
-                <When>{child.when}</When>
-              </div>
-            </li>
-          ))}
-        </ul>
-      )}
-    </li>
-  )
-}
-
 function CopyButton({ value }) {
   const [copied, setCopied] = useState(false)
   useEffect(() => {
@@ -218,7 +195,7 @@ export default function App() {
         </Group>
 
         <Group label="Education" index={5}>
-          {education.map((item) => <PlainRow key={item.name} item={item} />)}
+          {education.map((item) => <ExpandRow key={item.name} item={item} />)}
         </Group>
 
         <Group label="Leadership" index={7}>

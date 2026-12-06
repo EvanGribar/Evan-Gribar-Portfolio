@@ -8,8 +8,6 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
-dist
-dist-ssr
 .env
 .env.*
 !.env.example
@@ -26,8 +24,6 @@ dist-ssr
 *.sln
 *.sw?
 
-# Generated Vite cache
-.vite/
 # Unused duplicate authoring skill copies (Codex .agents and Claude .claude retained)
 .kiro/
 .openhands/

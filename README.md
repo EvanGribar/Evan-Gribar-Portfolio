@@ -4,8 +4,6 @@ My professional portfolio focused on business technology, operations, and strate
 
 **Website:** https://evan-gribar-portfolio.vercel.app/
 
-Project showcases are temporarily hidden from the site. Their source is retained for future use.
-
 ## Local development
 
 ```sh
@@ -13,14 +11,22 @@ npm ci
 npm run dev
 ```
 
-Run lint and build checks:
+Check lint, tests and the production build (CI runs all three):
 
 ```sh
 npm run lint
+npm test
 npm run build
 ```
 
-The site is a Next.js app (App Router, `src/app/`) deployed on Vercel; `vercel.json` sets the Next.js framework preset. UI components come from [ui-sdk](https://ui-sdk.dev); see `AGENTS.md` before using it. Visual demo source lives under `src/demos/` and `src/stageshow/`; authoring tools under `.agents/skills/` (Codex) and `.claude/skills/` (Claude) are not runtime dependencies.
+## Layout
+
+- `src/content.js` holds all of the site's copy, including the header status items.
+- `src/app/` is the Next.js App Router: `layout.jsx`, `page.jsx`, `globals.css`, and the favicon and Open Graph image files.
+- `src/components/` holds the page (`Home.jsx`) and its parts: the header status, the About row, and the expanding and link rows.
+- `src/lib/weather.js` reads the header's weather, wind and sun times from Open-Meteo (free, no API key).
+
+The site is deployed on Vercel; `vercel.json` sets the Next.js framework preset. UI components come from [ui-sdk](https://ui-sdk.dev); see `AGENTS.md` before using it. The authoring skills under `.agents/skills/` (Codex) and `.claude/skills/` (Claude) are not runtime dependencies.
 
 ## Releases
 

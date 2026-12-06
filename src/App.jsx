@@ -230,17 +230,22 @@ function LocalTime() {
   )
 }
 
+// The bio is an "About" group, so it shares the label column with the lists
+// below. The + after the intro opens the rest, like the + on the rows.
 function Bio() {
   const { root, panel } = useDrop()
   return (
-    <Collapsible {...root} render={<section />} className="bio" data-in style={{ '--i': 1 }}>
-      <p>
-        {profile.intro}{' '}
-        <CollapsibleTrigger className="more">More<Plus /></CollapsibleTrigger>
-      </p>
-      <DropPanel panel={panel}>
-        {profile.more.map((text, n) => <p key={n} style={{ '--n': n }}>{text}</p>)}
-      </DropPanel>
+    <Collapsible {...root} render={<section />} className="group bio" data-in style={{ '--i': 1 }} aria-labelledby="g-About">
+      <h2 id="g-About">About</h2>
+      <div className="bio-body">
+        <p>
+          {profile.intro}{' '}
+          <CollapsibleTrigger className="more"><Plus /><span className="sr-only">More about me</span></CollapsibleTrigger>
+        </p>
+        <DropPanel panel={panel}>
+          {profile.more.map((text, n) => <p key={n} style={{ '--n': n }}>{text}</p>)}
+        </DropPanel>
+      </div>
     </Collapsible>
   )
 }

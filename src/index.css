@@ -70,7 +70,7 @@ button { appearance: none; margin: 0; padding: 0; border: 0; background: none; c
 
 .frame { width: min(100% - 2rem, var(--col) + 2rem); margin-inline: auto; padding: 5rem 1rem 6rem; }
 .home { display: flex; flex-direction: column; }
-.bio { margin-top: 2.5rem; margin-bottom: 2.25rem; }
+.bio { margin-top: 2.25rem; }
 .group + .group { margin-top: 1.5rem; }
 
 /* ---------- Entrance: rows fade up one after another, once per session ---------- */
@@ -112,16 +112,17 @@ html:not(.seen) .rule { animation: draw-rule 0.9s var(--open) 0.12s both; }
 
 /* ---------- Bio ---------- */
 
-.bio > p { color: var(--ink); max-width: 32rem; text-wrap: pretty; }
-/* "More" plus the same + the rows use; it turns into × while the bio is open */
-.more { display: inline-flex; align-items: center; margin-left: 0.125rem; color: var(--dim); white-space: nowrap; vertical-align: baseline; transition: color 0.2s; }
-.more .plus { margin-left: 0.3rem; }
-.bio[data-open] .more, .bio[data-open] .more .plus { color: var(--ink); }
+.bio-body { padding-top: 0.1875rem; }
+.bio-body > p { color: var(--ink); text-wrap: pretty; }
+/* the + after the intro; it turns into × while the bio is open. The ::after
+   pads the hit area out to a comfortable target without moving the text. */
+.more { position: relative; display: inline-block; color: var(--faint); vertical-align: baseline; transition: color 0.14s; }
+.more::after { content: ''; position: absolute; inset: -0.5rem -0.5rem -0.5rem -0.25rem; }
+.more .plus { margin-left: 0.125rem; color: inherit; }
+.bio[data-open] .more { color: var(--ink); }
 .bio[data-open] .more .plus { transform: rotate(45deg); }
-@media (hover: hover) {
-  .more:hover, .more:hover .plus { color: var(--ink); transition-duration: 70ms; }
-}
-.bio .drop-inner > p { max-width: 32rem; padding-top: 0.75rem; color: var(--dim); text-wrap: pretty; }
+@media (hover: hover) { .more:hover { color: var(--ink); } }
+.bio .drop-inner > p { padding-top: 0.75rem; color: var(--dim); text-wrap: pretty; }
 
 /* ---------- Drop (ui-sdk CollapsiblePanel) ---------- */
 
@@ -209,7 +210,8 @@ li .drop-inner > p + p { padding-top: 0; }
   :root { --pad: 0rem; }
   .frame { padding-top: 3rem; padding-bottom: 4rem; }
   .place { display: none; }
-  .bio { margin-top: 2rem; margin-bottom: 2.5rem; }
+  .bio { margin-top: 2rem; }
+  .bio-body { padding-top: 0; }
   .group { display: block; }
   .group + .group { margin-top: 2rem; }
   .group h2 { padding: 0 0 0.5rem; }

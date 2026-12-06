@@ -3,23 +3,23 @@
 @import "@ui-sdk/core/web.css" layer(components);
 
 :root {
-  --paper: #fbfbf8;
-  --ink: #242923;
-  --muted: #636a61;
-  --line: #dce0d7;
-  --accent: #425e4a;
+  --paper: #fafafa;
+  --ink: #1d1d1d;
+  --muted: #707070;
+  --line: #d9d9d9;
+  --accent: #3f4e45;
   --type: "FT Regola Neue", "Regola Pro", var(--font-geist-sans), system-ui, sans-serif;
   --ui-font-sans: var(--type);
   color-scheme: light;
 }
 
 html {
-  background: var(--paper);
+  background: linear-gradient(#fff, var(--paper) 8rem) fixed;
   color: var(--ink);
   scroll-padding-top: 1.5rem;
 }
 
-body { margin: 0; font: 0.875rem/1.45 var(--type); }
+body { margin: 0; font: 0.875rem/1.43 var(--type); }
 ::selection { color: var(--ink); background: #dce9dd; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
@@ -34,9 +34,9 @@ body { margin: 0; font: 0.875rem/1.45 var(--type); }
 .skip-link:focus { transform: none; }
 
 .portfolio {
-  width: min(100% - 3rem, 35rem);
+  width: min(100% - 3rem, 34.375rem);
   margin-inline: auto;
-  padding-block: 4.75rem 4rem;
+  padding-block: 5rem 4rem;
 }
 
 .identity {
@@ -49,87 +49,28 @@ body { margin: 0; font: 0.875rem/1.45 var(--type); }
   padding-block-end: 0.75rem;
   border-block-end: 1px solid var(--line);
 }
-.identity h1 { font-size: 1rem; font-weight: 550; letter-spacing: -0.02em; }
+.identity h1 { font: inherit; font-weight: 500; }
 
 .paper-plane {
   position: absolute;
-  inset-inline-end: 10.15rem;
+  inset-inline-end: 10.65rem;
   inset-block-end: -1px;
   width: 0.73rem;
   height: 0.45rem;
   transform: rotate(-9deg);
-  background: var(--accent);
+  background: #5b5b5b;
   clip-path: polygon(0 20%, 100% 0, 63% 95%, 42% 61%, 81% 17%, 32% 55%);
   pointer-events: none;
 }
 
-.figure-stage {
+.header-figure {
   position: absolute;
-  inset-inline-end: 5.9rem;
-  inset-block-end: -0.55rem;
-  width: 3.45rem;
-  height: 2.45rem;
-  color: var(--accent);
+  inset-inline-end: 5.1rem;
+  inset-block-end: -9px;
+  width: 68px;
+  height: 43px;
   pointer-events: none;
 }
-
-.margin-figure {
-  position: absolute;
-  inset-inline-start: 2.15rem;
-  inset-block-end: 0;
-  width: 1.2rem;
-  height: 1.75rem;
-}
-
-.figure-head {
-  position: absolute;
-  inset: 0.16rem auto auto 0.24rem;
-  width: 0.38rem;
-  height: 0.43rem;
-  border: 1px solid currentColor;
-  border-radius: 46% 52% 50% 45%;
-  rotate: -9deg;
-}
-
-.figure-body,
-.figure-arm,
-.figure-leg,
-.figure-leg::after {
-  position: absolute;
-  width: 1px;
-  border-radius: 1px;
-  background: currentColor;
-  transform-origin: top;
-}
-
-.figure-body {
-  inset: 0.56rem auto auto 0.35rem;
-  height: 0.63rem;
-  rotate: -7deg;
-}
-
-.figure-arm {
-  inset: 0.67rem auto auto 0.37rem;
-  height: 0.5rem;
-  rotate: -24deg;
-}
-
-.figure-leg {
-  inset: 1.15rem auto auto 0.4rem;
-  height: 0.45rem;
-  rotate: var(--seated-leg);
-}
-
-.figure-leg.far { --step: -1; --seated-leg: -62deg; inset-inline-start: 0.45rem; height: 0.35rem; opacity: 0.65; }
-.figure-leg.near { --step: 1; --seated-leg: -74deg; }
-
-.figure-leg::after {
-  inset: calc(100% - 1px) auto auto 0;
-  height: 0.39rem;
-  rotate: 71deg;
-  content: "";
-}
-
 .location,
 .portfolio-section > h2,
 .entry-note,
@@ -171,8 +112,7 @@ body { margin: 0; font: 0.875rem/1.45 var(--type); }
 .role-trigger[data-slot="accordion-trigger"]::after { content: none; }
 
 .entry-copy > h3 { display: inline; font: inherit; }
-.entry-copy .entry-note::before,
-.contact-link .entry-note::before { content: " · "; }
+.entry-separator { color: var(--muted); }
 .entry-date { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .role-date { position: relative; }
 .role-chevron {
@@ -182,6 +122,11 @@ body { margin: 0; font: 0.875rem/1.45 var(--type); }
   translate: 0 -50%;
 }
 .role-trigger[data-open] .role-chevron { rotate: 180deg; }
+
+@media (hover: hover) {
+  .role-chevron { opacity: 0; }
+  .role-trigger:is(:hover, :focus-visible, [data-open]) .role-chevron { opacity: 1; }
+}
 .role-trigger:is(:hover, :focus-visible, [data-open]) .entry-note,
 .contact-link:is(:hover, :focus-visible) .entry-note { color: var(--ink); }
 
@@ -193,7 +138,17 @@ body { margin: 0; font: 0.875rem/1.45 var(--type); }
   border-inline-start: 1px solid var(--line);
 }
 .role-detail p + p { margin-block-start: 0.3rem; }
-.education-details { grid-column: 1 / -1; margin-block-end: 0; }
+.education-details { grid-column: 1 / -1; margin: 0.1rem 0 0; padding: 0; border: 0; }
+.education-details li { position: relative; padding: 0.15rem 0 0.15rem 0.95rem; }
+.education-details li::before {
+  position: absolute;
+  inset: 0.2rem auto auto 0.08rem;
+  width: 0.4rem;
+  height: 0.62rem;
+  border-inline-start: 1px solid #b8b8b8;
+  border-block-end: 1px solid #b8b8b8;
+  content: "";
+}
 
 .bio { max-width: 48ch; padding-block-start: 0.2rem; }
 .contact-link {
@@ -210,7 +165,7 @@ body { margin: 0; font: 0.875rem/1.45 var(--type); }
   .entry-copy > :first-child { grid-column: 1; grid-row: 1; }
   .entry-copy > .entry-note { grid-column: 1 / -1; grid-row: 2; }
   .role-date, .education-entry > .entry-date { grid-column: 2; grid-row: 1; }
-  .entry-copy .entry-note::before, .contact-link .entry-note::before { content: none; }
+  .entry-separator { display: none; }
   .role-trigger[data-slot="accordion-trigger"], .education-entry, .contact-link { padding-block: 0.35rem; }
   .contact-link .entry-note { display: block; }
 }
@@ -225,11 +180,6 @@ body { margin: 0; font: 0.875rem/1.45 var(--type); }
 
   .entry-note { transition: color 150ms ease; }
   .paper-plane { animation: glide 1.25s 160ms cubic-bezier(0.16, 0.62, 0.28, 1) both; }
-  .figure-stage { animation: reveal-ledge 3.8s 0.45s linear both; }
-  .margin-figure { animation: take-a-seat 3.8s 0.45s ease-in-out both; }
-  .figure-arm { animation: swing-arm 3.8s 0.45s ease-in-out both; }
-  .figure-leg { animation: take-steps 3.8s 0.45s ease-in-out both; }
-  .figure-leg::after { animation: bend-knee 3.8s 0.45s ease-in-out both; }
 }
 
 @keyframes arrive {
@@ -242,42 +192,4 @@ body { margin: 0; font: 0.875rem/1.45 var(--type); }
   25% { opacity: 1; }
   72% { translate: -0.3rem -0.08rem; rotate: 4deg; }
   100% { opacity: 1; translate: 0; rotate: 0deg; }
-}
-
-@keyframes reveal-ledge {
-  0%, 72% { clip-path: inset(0 0 0.55rem); }
-  76%, 100% { clip-path: inset(0); }
-}
-
-@keyframes take-a-seat {
-  0% { opacity: 0; translate: -2.15rem 1.5rem; }
-  14% { opacity: 1; translate: -2.15rem 1rem; }
-  26% { translate: -2.15rem 0.95rem; }
-  43% { translate: -2.15rem -0.42rem; }
-  52% { translate: -1.55rem -0.52rem; }
-  60% { translate: -1rem -0.42rem; }
-  68% { translate: -0.5rem -0.52rem; }
-  76% { translate: 0 -0.42rem; }
-  86%, 100% { opacity: 1; translate: 0; }
-}
-
-@keyframes swing-arm {
-  0%, 40% { rotate: 12deg; }
-  49%, 66% { rotate: -23deg; }
-  58%, 74% { rotate: 14deg; }
-  88%, 100% { rotate: -24deg; }
-}
-
-@keyframes take-steps {
-  0%, 43% { rotate: 0deg; }
-  49%, 66% { rotate: calc(var(--step) * 23deg); }
-  58%, 75% { rotate: calc(var(--step) * -21deg); }
-  89%, 100% { rotate: var(--seated-leg); }
-}
-
-@keyframes bend-knee {
-  0%, 75% { rotate: 4deg; }
-  88% { rotate: 84deg; }
-  95% { rotate: 63deg; }
-  100% { rotate: 71deg; }
 }

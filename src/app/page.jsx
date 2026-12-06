@@ -1,4 +1,5 @@
 import Experience from './experience'
+import HeaderFigure from './header-figure'
 
 const email = 'ewgribar@crimson.ua.edu'
 const contacts = [
@@ -15,15 +16,7 @@ export default function Portfolio() {
         <h1>Evan Gribar</h1>
         <p className="location">Pittsburgh, PA</p>
         <span className="paper-plane" aria-hidden="true" />
-        <span className="figure-stage" aria-hidden="true">
-          <span className="margin-figure">
-            <span className="figure-head" />
-            <span className="figure-body" />
-            <span className="figure-arm" />
-            <span className="figure-leg far" />
-            <span className="figure-leg near" />
-          </span>
-        </span>
+        <HeaderFigure />
       </header>
 
       <main id="main" tabIndex={-1}>
@@ -37,18 +30,17 @@ export default function Portfolio() {
           <ul role="list">
             <li className="education-entry">
               <div className="entry-copy">
-                <h3>The University of Alabama</h3>{' '}
-                <span className="entry-note">Management Information Systems</span>
+                <h3>The University of Alabama</h3>
               </div>
               <span className="entry-date">2025 – Present</span>
               <ul className="education-details" role="list">
-                <li>Business Cyber Security minor</li>
+                <li>Management Information Systems · Business Cyber Security minor</li>
                 <li>Planning to transfer to Pitt Business in Fall 2027</li>
               </ul>
             </li>
             <li className="education-entry">
               <div className="entry-copy">
-                <h3>Million Dollar Band</h3>{' '}
+                <h3>Million Dollar Band</h3><span className="entry-separator">, </span>
                 <span className="entry-note">Band Manager</span>
               </div>
               <span className="entry-date">2025 – 2026</span>
@@ -72,7 +64,7 @@ export default function Portfolio() {
             {contacts.map(({ label, text, href, external }) => (
               <li key={label}>
                 <a className="contact-link" href={href} target={external ? '_blank' : undefined} rel={external ? 'noreferrer' : undefined}>
-                  <span>{label}</span>{' '}
+                  <span>{label}</span><span className="entry-separator">, </span>
                   <span className="entry-note">{text}</span>
                 </a>
               </li>

@@ -21,7 +21,7 @@ export const metadata = {
   twitter: { card: 'summary_large_image', title, description, images: ['/og.png'] },
 }
 
-export const viewport = { themeColor: '#fbfbf8' }
+export const viewport = { themeColor: '#fafafa' }
 
 export default function RootLayout({ children }) {
   return (

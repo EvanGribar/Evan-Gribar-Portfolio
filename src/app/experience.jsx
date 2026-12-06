@@ -43,7 +43,7 @@ export default function Experience() {
           <AccordionHeader className="role-heading">
             <AccordionTrigger className="role-trigger">
               <span className="entry-copy">
-                <span className="role-name">{company}</span>{' '}
+                <span className="role-name">{company}</span><span className="entry-separator">, </span>
                 <span className="entry-note">{title}</span>
               </span>{' '}
               <span className="entry-date role-date">

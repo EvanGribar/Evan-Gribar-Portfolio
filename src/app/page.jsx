@@ -1,5 +1,14 @@
 import Home from '../components/Home.jsx'
+import { profile } from '../content.js'
+import { fetchConditions } from '../lib/weather.js'
 
-export default function Page() {
-  return <Home />
+// The page is static, rebuilt in the background at most every 15 minutes
+// (Open-Meteo's own update interval), so the weather is in the HTML and
+// visitors' browsers don't call Open-Meteo on load. If the fetch fails, the
+// header status falls back to fetching in the browser, as it did before.
+export const revalidate = 900
+
+export default async function Page() {
+  const conditions = await fetchConditions(profile.coords, profile.timeZone, AbortSignal.timeout(3000))
+  return <Home conditions={conditions} />
 }

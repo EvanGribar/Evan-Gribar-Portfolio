@@ -2,7 +2,8 @@
 
 import { Collapsible, CollapsibleTrigger } from '@ui-sdk/react/collapsible'
 import { profile } from '../content.js'
-import { Drop, Plus } from './Rows.jsx'
+import { Drop } from './ExpandRow.jsx'
+import { Plus } from './Rows.jsx'
 
 // The bio is an "About" group, so it shares the label column with the lists
 // below. Like a job row, the whole intro is the button that opens the rest.

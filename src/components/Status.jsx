@@ -22,17 +22,29 @@ function useLocalTime() {
 }
 
 // Weather, wind and sun times for the status, refreshed every 15 minutes.
-function useConditions(wanted) {
-  const [conditions, setConditions] = useState(null)
+// initial is what the server rendered the page with. The cached page can be
+// older than that on a quiet day, so the browser loads them right away when
+// initial is missing or stale, and drops stale ones if that load fails.
+const REFRESH = 15 * 60 * 1000
+
+function useConditions(wanted, initial) {
+  const [conditions, setConditions] = useState(initial)
+
   useEffect(() => {
     if (!wanted) return
     const ctrl = new AbortController()
     const load = () => fetchConditions(profile.coords, profile.timeZone, ctrl.signal)
       .then((next) => { if (next) setConditions(next) })
-    load()
-    const timer = setInterval(load, 15 * 60 * 1000)
+    if (!initial || !(Date.now() - initial.at < REFRESH)) {
+      fetchConditions(profile.coords, profile.timeZone, ctrl.signal)
+        .then((next) => { if (!ctrl.signal.aborted) setConditions(next) })
+    }
+    const timer = setInterval(load, REFRESH)
     return () => { ctrl.abort(); clearInterval(timer) }
+  // initial only seeds the first render
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [wanted])
+
   return conditions
 }
 
@@ -41,9 +53,9 @@ function useConditions(wanted) {
 // one and nothing moves when they swap. It pauses while hovered and while the
 // tab is hidden. Only the item showing is exposed to screen readers, and the
 // swap isn't announced.
-export default function Status() {
+export default function Status({ initial = null }) {
   const time = useLocalTime()
-  const conditions = useConditions(status.items.some((item) => item.kind && item.kind !== 'time'))
+  const conditions = useConditions(status.items.some((item) => item.kind && item.kind !== 'time'), initial)
   const [index, setIndex] = useState(0)
   const [prev, setPrev] = useState(null)
   const [hovered, setHovered] = useState(false)

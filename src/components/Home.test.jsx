@@ -71,3 +71,36 @@ test('header status cycles through time, weather, wind and sunset', async () => 
     vi.useRealTimers()
   }
 })
+
+test('header status uses the weather the page was built with', async () => {
+  vi.useFakeTimers()
+  const fetchSpy = vi.spyOn(globalThis, 'fetch')
+  const conditions = { weather: '38°F, cloudy', wind: '9 mph NW', sun: { label: 'Sunset', text: '4:58 PM' }, at: Date.now() }
+  try {
+    const { container } = render(<Home conditions={conditions} />)
+    const showing = () => container.querySelector('.status-item[data-active]').textContent
+    await act(async () => { vi.advanceTimersByTime(300) })
+    await act(async () => { vi.advanceTimersByTime(6000) })
+    expect(showing()).toMatch(/38°F, cloudy/)
+    expect(fetchSpy).not.toHaveBeenCalled()
+  } finally {
+    fetchSpy.mockRestore()
+    vi.useRealTimers()
+  }
+})
+
+test('header status drops stale built-in weather that fails to refresh', async () => {
+  vi.useFakeTimers()
+  const fetchSpy = vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('offline'))
+  const conditions = { weather: '38°F, cloudy', wind: '9 mph NW', sun: null, at: Date.now() - 60 * 60 * 1000 }
+  try {
+    const { container } = render(<Home conditions={conditions} />)
+    await act(async () => { vi.advanceTimersByTime(300) })
+    expect(fetchSpy).toHaveBeenCalledTimes(1)
+    expect(container.querySelectorAll('.status-item:not([aria-hidden])')).toHaveLength(1)
+    expect(container.textContent).not.toMatch(/38°F/)
+  } finally {
+    fetchSpy.mockRestore()
+    vi.useRealTimers()
+  }
+})

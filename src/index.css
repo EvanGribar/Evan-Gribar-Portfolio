@@ -104,9 +104,17 @@ html:not(.seen) [data-in] {
 html:not(.seen) .rule { animation: draw-rule 0.9s var(--open) 0.12s both; }
 @keyframes draw-rule { from { transform: scaleX(0); } }
 
-.time { color: var(--dim); font-variant-numeric: tabular-nums; white-space: nowrap; opacity: 0; transition: opacity 0.5s var(--soft); }
-.time[data-on] { opacity: 1; }
-.place::after { content: '·'; margin-inline: 0.4rem; color: var(--faint); }
+/* status: every item shares one grid cell, so the box keeps the widest
+   item's width. The one showing rises in from below out of a slight blur,
+   and the one leaving lifts away the same way. Items waiting their turn
+   rest below with no transition, so they always enter from underneath. */
+.status { display: inline-grid; justify-items: end; color: var(--dim); font-variant-numeric: tabular-nums; white-space: nowrap; opacity: 0; transition: opacity 0.5s var(--soft); }
+.status[data-on] { opacity: 1; }
+.status-item { grid-area: 1 / 1; opacity: 0; transform: translateY(0.55em); filter: blur(3px); pointer-events: none; }
+.status-item[data-active], .status-item[data-leaving] { transition: opacity 0.45s var(--soft), transform 0.7s var(--glide), filter 0.45s var(--soft); }
+.status-item[data-active] { opacity: 1; transform: none; filter: none; pointer-events: auto; }
+.status-item[data-leaving] { transform: translateY(-0.55em); }
+.place::after, .status .label::after { content: '·'; margin-inline: 0.4rem; color: var(--faint); }
 
 /* ---------- Bio ---------- */
 
@@ -229,4 +237,6 @@ li .drop-inner > p + p { padding-top: 0; }
   html { scroll-behavior: auto; }
   [data-in], .rule { animation: none !important; }
   .drop, .drop-inner > p, .plus, .copy .swap { transition-duration: 0s !important; transition-delay: 0s !important; }
+  /* the status still changes, as a plain crossfade in place */
+  .status-item, .status-item[data-leaving] { transform: none; filter: none; }
 }

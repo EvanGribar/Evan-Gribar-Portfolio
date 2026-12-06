@@ -4,11 +4,35 @@ export const profile = {
   name: 'Evan Gribar',
   location: 'Pittsburgh, PA',
   timeZone: 'America/New_York',
+  // Used for the weather in the header status. Latitude, longitude.
+  coords: [40.4406, -79.9959],
   intro:
     "I'm an MIS student at The University of Alabama, interested in product management, technology consulting, and business strategy.",
   more: [
     "I study Management Information Systems with a minor in Business Cyber Security, and I'm pursuing opportunities in product management and technology consulting.",
     "Alongside coursework, I've supported instruction, evaluated technology solutions, improved digital operations, and advised customers on technology decisions. I'm interested in how organizations identify problems and turn business needs into practical solutions.",
+  ],
+}
+
+// The top-right of the header cycles through these, one at a time.
+// Reorder, edit or remove them freely. Keep each one short (about 24
+// characters or less) so it fits on a phone. Kinds:
+//   { kind: 'time' }             the place and local time, from profile
+//   { kind: 'weather', label }   temperature and sky, e.g. "38°F, cloudy"
+//   { kind: 'wind', label }      wind speed and direction, e.g. "9 mph NW"
+//   { kind: 'sun' }              today's sunset, or tomorrow's sunrise once
+//                                the sun is down; labels itself
+//   { label, text }              any short line; label is optional
+// Weather, wind and sun come from Open-Meteo (free, no key) at
+// profile.coords, and each is left out if it can't load.
+// hold is how long an item stays, in ms.
+export const status = {
+  hold: 3600,
+  items: [
+    { kind: 'time', hold: 6000 },
+    { kind: 'weather', label: 'Outside' },
+    { kind: 'wind', label: 'Wind' },
+    { kind: 'sun' },
   ],
 }
 

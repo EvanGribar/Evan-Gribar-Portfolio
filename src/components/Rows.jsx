@@ -1,8 +1,8 @@
-import CopyButton from './CopyButton.jsx'
+'use client'
 
-// The parts of a row that never change once rendered. They render on the
-// server, so none of this ships as client JavaScript; ExpandRow.jsx and
-// CopyButton.jsx are the interactive pieces.
+import { useEffect, useState } from 'react'
+import { Button } from '@ui-sdk/react/button'
+import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from '@ui-sdk/react/collapsible'
 
 // The + after a row's label, which turns into × while the row is open.
 export function Plus() {
@@ -13,7 +13,19 @@ export function Plus() {
   )
 }
 
-export function Label({ name, note, trailing = null }) {
+// A Collapsible panel of paragraphs. Its height, soft bottom edge and the
+// text's fade all animate in CSS (see .drop in globals.css).
+export function Drop({ paragraphs }) {
+  return (
+    <CollapsiblePanel className="drop">
+      <div className="drop-inner">
+        {paragraphs.map((text, n) => <p key={n} style={{ '--n': n }}>{text}</p>)}
+      </div>
+    </CollapsiblePanel>
+  )
+}
+
+function Label({ name, note, trailing = null }) {
   return (
     <>
       <span className="name">{name}</span>
@@ -33,6 +45,21 @@ export function Group({ label, index, children }) {
   )
 }
 
+// A row that opens to show item.detail.
+export function ExpandRow({ item }) {
+  return (
+    <Collapsible render={<li />}>
+      <div className="line">
+        <CollapsibleTrigger className="hit">
+          <Label name={item.name} note={item.note} trailing={<Plus />} />
+        </CollapsibleTrigger>
+        {item.when && <span className="when">{item.when}</span>}
+      </div>
+      <Drop paragraphs={item.detail} />
+    </Collapsible>
+  )
+}
+
 // A row that links out, with an optional Copy button for item.copy.
 export function LinkRow({ item }) {
   const external = item.href.startsWith('http')
@@ -45,5 +72,29 @@ export function LinkRow({ item }) {
         {item.copy && <CopyButton value={item.copy} />}
       </div>
     </li>
+  )
+}
+
+function CopyButton({ value }) {
+  const [copied, setCopied] = useState(false)
+  useEffect(() => {
+    if (!copied) return
+    const t = setTimeout(() => setCopied(false), 1600)
+    return () => clearTimeout(t)
+  }, [copied])
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(value)
+      setCopied(true)
+    } catch {
+      window.location.href = `mailto:${value}`
+    }
+  }
+  return (
+    <Button className="when copy" onClick={copy} pendingAnnouncement="" data-copied={copied ? '' : undefined}>
+      <span className="swap" aria-hidden={copied}>Copy</span>
+      <span className="swap" aria-hidden={!copied}>Copied</span>
+      <span className="sr-only" aria-live="polite">{copied ? 'Email address copied' : ''}</span>
+    </Button>
   )
 }

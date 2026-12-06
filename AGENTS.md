@@ -10,7 +10,7 @@ The site draws its own look, so `src/app/layout.jsx` imports only `@ui-sdk/core/
 
 ## Project layout
 
-All copy lives in `src/content.js`; keep components presentational. The page is `src/components/Home.jsx`, a server component built from `Rows.jsx` (groups, link rows, labels; server-rendered) and the client components `Status.jsx` (the cycling header status), `Bio.jsx` (the About row), `ExpandRow.jsx` (expanding rows and the shared `Drop` panel), `CopyButton.jsx` and `Seen.jsx`. Add `'use client'` only to parts that need state, effects or event handlers. Styles are one file, `src/app/globals.css`.
+All copy lives in `src/content.js`; keep components presentational. The page is `src/components/Home.jsx`, built from `Status.jsx` (the cycling header status), `Bio.jsx` (the About row) and `Rows.jsx` (groups, expanding rows, link rows and the shared `Drop` panel). Styles are one file, `src/app/globals.css`. Home stays a client component on purpose: nearly every row is interactive, and a server/client split measured slightly larger (the RSC payload repeats the copy) with no less script work.
 
 `src/app/page.jsx` fetches the header weather on the server and is regenerated at most every 15 minutes (`revalidate`); the browser only calls Open-Meteo when that is missing or stale. Inter is self-hosted with `next/font/local` from `src/app/fonts/inter-latin.woff2`, the exact file Google Fonts serves.
 

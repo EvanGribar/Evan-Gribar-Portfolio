@@ -17,16 +17,22 @@ export const profile = {
 // The top-right of the header cycles through these, one at a time.
 // Reorder, edit or remove them freely. Keep each one short (about 24
 // characters or less) so it fits on a phone. Kinds:
-//   { kind: 'time' }                 the place and local time, from profile
-//   { kind: 'weather', label }       the weather at profile.coords (Open-Meteo,
-//                                    free, no key); left out if it can't load
-//   { label, text }                  any short line; label is optional
+//   { kind: 'time' }             the place and local time, from profile
+//   { kind: 'weather', label }   temperature and sky, e.g. "38°F, cloudy"
+//   { kind: 'wind', label }      wind speed and direction, e.g. "9 mph NW"
+//   { kind: 'sun' }              today's sunset, or tomorrow's sunrise once
+//                                the sun is down; labels itself
+//   { label, text }              any short line; label is optional
+// Weather, wind and sun come from Open-Meteo (free, no key) at
+// profile.coords, and each is left out if it can't load.
 // hold is how long an item stays, in ms.
 export const status = {
   hold: 3600,
   items: [
     { kind: 'time', hold: 6000 },
     { kind: 'weather', label: 'Outside' },
+    { kind: 'wind', label: 'Wind' },
+    { kind: 'sun' },
   ],
 }
 

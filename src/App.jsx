@@ -5,7 +5,7 @@ import { Button } from '@ui-sdk/react/button'
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from '@ui-sdk/react/collapsible'
 import { Separator } from '@ui-sdk/react/separator'
 import { profile, status, work, education, leadership, elsewhere } from './content.js'
-import { fetchWeather } from './lib/weather.js'
+import { fetchConditions } from './lib/weather.js'
 
 const SEEN_KEY = 'eg-seen'
 
@@ -163,15 +163,19 @@ function useLocalTime() {
     : null
 }
 
-function useWeather(wanted) {
-  const [weather, setWeather] = useState(null)
+// Weather, wind and sun times for the status, refreshed every 15 minutes.
+function useConditions(wanted) {
+  const [conditions, setConditions] = useState(null)
   useEffect(() => {
     if (!wanted) return
     const ctrl = new AbortController()
-    fetchWeather(profile.coords, ctrl.signal).then((line) => { if (line) setWeather(line) })
-    return () => ctrl.abort()
+    const load = () => fetchConditions(profile.coords, profile.timeZone, ctrl.signal)
+      .then((next) => { if (next) setConditions(next) })
+    load()
+    const timer = setInterval(load, 15 * 60 * 1000)
+    return () => { ctrl.abort(); clearInterval(timer) }
   }, [wanted])
-  return weather
+  return conditions
 }
 
 // The header's top-right status: the items in content.js, one at a time.
@@ -181,13 +185,13 @@ function useWeather(wanted) {
 // swap isn't announced.
 function Status() {
   const time = useLocalTime()
-  const weather = useWeather(status.items.some((item) => item.kind === 'weather'))
+  const conditions = useConditions(status.items.some((item) => item.kind && item.kind !== 'time'))
   const [index, setIndex] = useState(0)
   const [prev, setPrev] = useState(null)
   const [hovered, setHovered] = useState(false)
   const [hidden, setHidden] = useState(false)
 
-  const ready = (item) => item.kind !== 'weather' || weather != null
+  const ready = (item) => !item.kind || item.kind === 'time' || conditions?.[item.kind] != null
   const shown = status.items[index]
 
   useEffect(() => {
@@ -200,9 +204,9 @@ function Status() {
       setIndex(next)
     }, shown.hold ?? status.hold)
     return () => clearTimeout(t)
-  // ready() only changes when weather does
+  // ready() only changes when conditions do
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [time != null, hovered, hidden, index, weather])
+  }, [time != null, hovered, hidden, index, conditions])
 
   // Once the leaving item has lifted away, drop it back to its resting place
   // below, so it enters from underneath again next time (with two items, the
@@ -229,11 +233,14 @@ function Status() {
         </>
       )
     }
-    const text = item.kind === 'weather' ? weather : item.text
+    // A line from conditions is either text or { label, text }, as with sun.
+    const value = item.kind ? conditions[item.kind] : item.text
+    const label = value?.label ?? item.label
+    const text = value?.text ?? value
     return (
       <>
-        {item.label && <span className="label">{item.label}</span>}
-        {item.label && <span className="sr-only">: </span>}
+        {label && <span className="label">{label}</span>}
+        {label && <span className="sr-only">: </span>}
         {text}
       </>
     )

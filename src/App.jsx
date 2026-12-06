@@ -204,6 +204,15 @@ function Status() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [time != null, hovered, hidden, index, weather])
 
+  // Once the leaving item has lifted away, drop it back to its resting place
+  // below, so it enters from underneath again next time (with two items, the
+  // one that just left is always next).
+  useEffect(() => {
+    if (prev == null) return
+    const t = setTimeout(() => setPrev(null), 800)
+    return () => clearTimeout(t)
+  }, [prev])
+
   useEffect(() => {
     const onChange = () => setHidden(document.hidden)
     document.addEventListener('visibilitychange', onChange)

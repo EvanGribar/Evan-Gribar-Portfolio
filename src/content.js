@@ -27,8 +27,6 @@ export const status = {
   items: [
     { kind: 'time', hold: 6000 },
     { kind: 'weather', label: 'Outside' },
-    { label: 'Now', text: 'MIS 200 TA' },
-    { text: 'Roll Tide' },
   ],
 }
 

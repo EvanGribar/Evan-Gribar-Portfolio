@@ -236,10 +236,7 @@ function Bio() {
     <Collapsible {...root} render={<section />} className="bio" data-in style={{ '--i': 1 }}>
       <p>
         {profile.intro}{' '}
-        <CollapsibleTrigger className="more">
-          <span>More</span>
-          <span className="knob" aria-hidden="true"><i /></span>
-        </CollapsibleTrigger>
+        <CollapsibleTrigger className="more">More<Plus /></CollapsibleTrigger>
       </p>
       <DropPanel panel={panel}>
         {profile.more.map((text, n) => <p key={n} style={{ '--n': n }}>{text}</p>)}

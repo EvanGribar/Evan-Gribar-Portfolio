@@ -113,15 +113,13 @@ html:not(.seen) .rule { animation: draw-rule 0.9s var(--open) 0.12s both; }
 /* ---------- Bio ---------- */
 
 .bio > p { color: var(--ink); max-width: 32rem; text-wrap: pretty; }
-.more { display: inline-flex; align-items: center; gap: 0.375rem; margin-left: 0.125rem; color: var(--dim); white-space: nowrap; vertical-align: baseline; transition: color 0.2s; }
-.knob { position: relative; width: 1.625rem; height: 0.875rem; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--faint); transition: box-shadow 0.2s; }
-.knob i { position: absolute; inset: 0.1875rem 0.9375rem 0.1875rem 0.1875rem; border-radius: 999px; background: var(--ink); transition: left 0.3s var(--glide), right 0.3s var(--glide); }
-.more[aria-expanded='true'] .knob i { left: 0.9375rem; right: 0.1875rem; }
-.more:active .knob i { right: 0.75rem; transition-duration: 0.12s; }
-.more[aria-expanded='true']:active .knob i { left: 0.75rem; right: 0.1875rem; }
+/* "More" plus the same + the rows use; it turns into × while the bio is open */
+.more { display: inline-flex; align-items: center; margin-left: 0.125rem; color: var(--dim); white-space: nowrap; vertical-align: baseline; transition: color 0.2s; }
+.more .plus { margin-left: 0.3rem; }
+.bio[data-open] .more, .bio[data-open] .more .plus { color: var(--ink); }
+.bio[data-open] .more .plus { transform: rotate(45deg); }
 @media (hover: hover) {
-  .more:hover { color: var(--ink); transition-duration: 70ms; }
-  .more:hover .knob { box-shadow: inset 0 0 0 1px var(--dim); transition-duration: 70ms; }
+  .more:hover, .more:hover .plus { color: var(--ink); transition-duration: 70ms; }
 }
 .bio .drop-inner > p { max-width: 32rem; padding-top: 0.75rem; color: var(--dim); text-wrap: pretty; }
 
@@ -232,5 +230,5 @@ li .drop-inner > p + p { padding-top: 0; }
   html { scroll-behavior: auto; }
   [data-in], .rule { animation: none !important; }
   .mark { transition: opacity 0.12s; }
-  .drop, .drop-inner > p, .knob i, .plus, .copy .swap { transition-duration: 0s !important; transition-delay: 0s !important; }
+  .drop, .drop-inner > p, .plus, .copy .swap { transition-duration: 0s !important; transition-delay: 0s !important; }
 }

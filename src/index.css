@@ -123,23 +123,39 @@ html:not(.seen) .rule { animation: draw-rule 0.9s var(--open) 0.12s both; }
 
 /* The panel mounts when it opens and unmounts once it has closed. ui-sdk marks
    its first frame with data-starting-style and its close with
-   data-ending-style, and waits for these transitions before unmounting. */
+   data-ending-style, and waits for these transitions before unmounting.
+
+   The height animates in pixels: ui-sdk writes the content's measured height
+   to --collapsible-panel-height when it opens and closes, and "auto" once it
+   has settled. (A 0fr to 1fr grid transition looked smooth in theory, but
+   Chrome sizes the grid's box ahead of its row, so the panel opened as blank
+   space and the text caught up afterwards.) Everything that moves shares one
+   duration and one curve, so nothing lands early or late: the height, the
+   soft bottom edge and the text.
+   The curve eases in and out, so the panel never leaps open in its first
+   frames. The soft edge is a mask taller than the panel by --fold: sliding it
+   down by --fold moves the fade off the bottom. It animates mask-position, a
+   plain property, because a custom property inside a gradient does not
+   repaint smoothly in every browser. */
 .drop {
-  --edge: 0px;
-  display: grid;
-  grid-template-rows: 1fr;
+  --fold: 1.5rem;
+  --drop-ease: cubic-bezier(0.35, 0, 0.15, 1);
+  height: var(--collapsible-panel-height);
+  overflow: hidden;
   overflow-anchor: none;
-  mask-image: linear-gradient(to top, transparent, #000 var(--edge));
-  transition: grid-template-rows 0.5s var(--open), --edge 0.24s;
+  mask-image: linear-gradient(to top, transparent, #000 var(--fold));
+  mask-size: 100% calc(100% + var(--fold));
+  mask-repeat: no-repeat;
+  mask-position: 0 0;
+  transition-property: height, mask-position;
+  transition-duration: 0.44s;
+  transition-timing-function: var(--drop-ease);
 }
-.drop:is([data-starting-style], [data-ending-style]) { grid-template-rows: 0fr; }
-.drop[data-ending-style] { transition-timing-function: var(--close); transition-duration: 0.36s, 60ms; }
-.drop[data-moving] { --edge: 1.5rem; transition-duration: 0.5s, 60ms; }
-.drop[data-moving][data-ending-style] { transition-duration: 0.36s, 60ms; }
-.drop-inner { min-height: 0; overflow: hidden; }
-.drop-inner > p { opacity: 1; transition: opacity 0.4s ease calc(0.08s + var(--n, 0) * 70ms); }
-.drop:is([data-starting-style], [data-ending-style]) .drop-inner > p { opacity: 0; transition: opacity 0.12s; }
-@property --edge { syntax: '<length>'; inherits: false; initial-value: 0px; }
+.drop:is([data-starting-style], [data-ending-style]) { height: 0; mask-position: 0 100%; }
+.drop[data-ending-style] { transition-duration: 0.32s; }
+.drop-inner > p { transition: opacity 0.3s ease-out calc(var(--n, 0) * 60ms), translate 0.44s var(--drop-ease); }
+.drop:is([data-starting-style], [data-ending-style]) .drop-inner > p { opacity: 0; translate: 0 -0.375rem; }
+.drop[data-ending-style] .drop-inner > p { transition: opacity 0.18s ease, translate 0.32s var(--drop-ease); }
 
 /* ---------- Groups ---------- */
 

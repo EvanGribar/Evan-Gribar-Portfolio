@@ -8,21 +8,15 @@ import { profile, work, education, leadership, elsewhere } from './content.js'
 
 const SEEN_KEY = 'eg-seen'
 
-/* ---------- Drop: a ui-sdk Collapsible whose panel animates via grid rows ---------- */
+/* ---------- Drop: a ui-sdk Collapsible whose panel animates its height ---------- */
 
-// While the height is changing, the panel's bottom edge is feathered with a
-// mask, so the text appears to slide out from under a soft fold instead of a
-// hard clip. `moving` covers the whole open or close, start to finish.
+// The soft bottom edge and the fade are all CSS (see .drop in index.css), so
+// the open and close run as one transition with no state change midway.
 function useDrop() {
   const [open, setOpen] = useState(false)
-  const [moving, setMoving] = useState(false)
   return {
-    root: {
-      open,
-      onOpenChange: (next) => { setOpen(next); setMoving(true) },
-      onOpenChangeComplete: () => setMoving(false),
-    },
-    panel: { className: 'drop', 'data-moving': moving ? '' : undefined },
+    root: { open, onOpenChange: setOpen },
+    panel: { className: 'drop' },
   }
 }
 

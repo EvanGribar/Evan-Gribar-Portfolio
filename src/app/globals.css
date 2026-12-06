@@ -1,0 +1,167 @@
+@import "@ui-sdk/core/layer.css";
+@import "tailwindcss";
+@import "@ui-sdk/core/web.css" layer(components);
+
+:root {
+  --paper: #fbfbf8;
+  --ink: #242923;
+  --muted: #636a61;
+  --line: #dce0d7;
+  --accent: #425e4a;
+  --type: "FT Regola Neue", "Regola Pro", var(--font-geist-sans), system-ui, sans-serif;
+  --ui-font-sans: var(--type);
+  color-scheme: light;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  scroll-padding-top: 1.5rem;
+}
+
+body { margin: 0; font: 0.875rem/1.45 var(--type); }
+::selection { color: var(--ink); background: #dce9dd; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.skip-link {
+  position: fixed;
+  inset: 0.75rem auto auto 0.75rem;
+  z-index: 1;
+  padding: 0.5rem 0.75rem;
+  transform: translateY(-200%);
+  background: var(--paper);
+}
+.skip-link:focus { transform: none; }
+
+.portfolio {
+  width: min(100% - 3rem, 36.25rem);
+  margin-inline: auto;
+  padding-block: 4.75rem 4rem;
+}
+
+.identity {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding-block-end: 0.75rem;
+  border-block-end: 1px solid var(--line);
+}
+.identity h1 { font-size: 1rem; font-weight: 550; letter-spacing: -0.02em; }
+
+.paper-plane {
+  position: absolute;
+  inset-inline-end: 1.75rem;
+  inset-block-end: -1px;
+  width: 0.73rem;
+  height: 0.45rem;
+  transform: rotate(-9deg);
+  background: var(--accent);
+  clip-path: polygon(0 20%, 100% 0, 63% 95%, 42% 61%, 81% 17%, 32% 55%);
+  pointer-events: none;
+}
+
+.location,
+.portfolio-section > h2,
+.entry-note,
+.entry-date,
+.education-details,
+.bio {
+  color: var(--muted);
+}
+
+.portfolio-section {
+  display: grid;
+  grid-template-columns: 5.15rem minmax(0, 1fr);
+  column-gap: 0.8rem;
+  margin-block-start: 1.5rem;
+}
+.portfolio-section:first-child { margin-block-start: 1.85rem; }
+.portfolio-section > h2 { padding-block-start: 0.2rem; font: inherit; }
+
+.experience[data-slot="accordion"] { max-width: none; border: 0; }
+.experience [data-slot="accordion-item"] { border: 0; }
+
+.role-trigger[data-slot="accordion-trigger"],
+.education-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 0.65rem;
+  align-items: baseline;
+  padding-block: 0.2rem;
+}
+.role-trigger[data-slot="accordion-trigger"] {
+  width: 100%;
+  min-height: 1.75rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+}
+.role-trigger[data-slot="accordion-trigger"]::after { content: none; }
+
+.entry-copy > h3 { display: inline; font: inherit; }
+.entry-copy .entry-note::before,
+.contact-link .entry-note::before { content: " · "; }
+.entry-date { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.role-date { display: inline-flex; align-items: center; gap: 0.25rem; }
+.role-trigger[data-open] .role-chevron { rotate: 180deg; }
+.role-trigger:is(:hover, :focus-visible, [data-open]) .entry-note,
+.contact-link:is(:hover, :focus-visible) .entry-note { color: var(--ink); }
+
+.role-panel[data-slot="accordion-panel"] { padding: 0; color: var(--muted); font: inherit; }
+
+.role-detail, .education-details {
+  margin: 0.2rem 0 0.4rem 0.35rem;
+  padding-inline-start: 0.6rem;
+  border-inline-start: 1px solid var(--line);
+}
+.role-detail p + p { margin-block-start: 0.3rem; }
+.education-details { grid-column: 1 / -1; margin-block-end: 0; }
+
+.bio { max-width: 48ch; padding-block-start: 0.2rem; }
+.contact-link {
+  display: inline-block;
+  min-height: 1.75rem;
+  padding-block: 0.2rem;
+  text-decoration: none;
+}
+
+@media (max-width: 37rem) {
+  .portfolio { padding-block-start: 2rem; }
+  .portfolio-section { grid-template-columns: minmax(0, 1fr); row-gap: 0.45rem; }
+  .entry-copy { display: contents; }
+  .entry-copy > :first-child { grid-column: 1; grid-row: 1; }
+  .entry-copy > .entry-note { grid-column: 1 / -1; grid-row: 2; }
+  .role-date, .education-entry > .entry-date { grid-column: 2; grid-row: 1; }
+  .entry-copy .entry-note::before, .contact-link .entry-note::before { content: none; }
+  .role-trigger[data-slot="accordion-trigger"], .education-entry, .contact-link { padding-block: 0.35rem; }
+  .contact-link .entry-note { display: block; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .identity, .portfolio-section { animation: arrive 660ms cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+  #experience { animation-delay: 140ms; }
+  #education { animation-delay: 230ms; }
+  #about { animation-delay: 320ms; }
+  #contact { animation-delay: 410ms; }
+  .portfolio-section:focus-within { animation: none; }
+
+  .entry-note { transition: color 150ms ease; }
+  .paper-plane { animation: glide 1.25s 160ms cubic-bezier(0.16, 0.62, 0.28, 1) both; }
+}
+
+@keyframes arrive {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes glide {
+  0% { opacity: 0; translate: -3.5rem -0.55rem; rotate: -12deg; }
+  25% { opacity: 1; }
+  72% { translate: -0.3rem -0.08rem; rotate: 4deg; }
+  100% { opacity: 1; translate: 0; rotate: 0deg; }
+}

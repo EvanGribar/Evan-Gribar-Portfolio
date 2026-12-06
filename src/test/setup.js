@@ -8,3 +8,6 @@ mockIntersectionObserver.mockReturnValue({
   disconnect: () => null,
 });
 window.IntersectionObserver = mockIntersectionObserver;
+
+// jsdom does not implement the Web Animations API.
+Element.prototype.getAnimations = () => [];

@@ -2,6 +2,12 @@
 
 export const profile = {
   name: 'Evan Gribar',
+  // The production address. evan-gribar-portfolio.vercel.app redirects here,
+  // so the canonical link, social cards, sitemap and llms.txt name this one.
+  url: 'https://evangribar.vercel.app/',
+  // The search and link-preview description, and the summary in the page's
+  // structured data. Third person, unlike the intro.
+  summary: 'Evan Gribar is an MIS student interested in product management, technology consulting, and business strategy.',
   location: 'Pittsburgh, PA',
   timeZone: 'America/New_York',
   // Used for the weather in the header status. Latitude, longitude.

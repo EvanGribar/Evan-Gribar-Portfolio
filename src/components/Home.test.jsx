@@ -19,6 +19,19 @@ test('work rows expand to show details', () => {
   expect(document.getElementById(row.getAttribute('aria-controls'))).toHaveAttribute('data-open')
 })
 
+test('closed rows keep their details in the page, findable', () => {
+  render(<Home />)
+  const row = screen.getByRole('button', { name: /Mystical Dream Travel/ })
+  const panel = document.getElementById(row.getAttribute('aria-controls'))
+  expect(panel).toHaveTextContent(/website platform migration/)
+  expect(panel).toHaveAttribute('hidden', 'until-found')
+})
+
+test('the copy button says what it copies', () => {
+  render(<Home />)
+  expect(screen.getByRole('button', { name: 'Copy email address' })).toBeInTheDocument()
+})
+
 test('bio toggle reveals more about Evan', () => {
   render(<Home />)
   const more = screen.getByRole('button', { name: /MIS student/ })

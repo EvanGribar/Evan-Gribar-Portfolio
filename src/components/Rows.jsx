@@ -14,10 +14,13 @@ export function Plus() {
 }
 
 // A Collapsible panel of paragraphs. Its height, soft bottom edge and the
-// text's fade all animate in CSS (see .drop in globals.css).
+// text's fade all animate in CSS (see .drop in globals.css). hiddenUntilFound
+// keeps a closed panel's text in the server HTML, so crawlers and agents that
+// read the page without opening rows still get it, and the browser's find in
+// page can match it and open the row.
 export function Drop({ paragraphs }) {
   return (
-    <CollapsiblePanel className="drop">
+    <CollapsiblePanel className="drop" hiddenUntilFound>
       <div className="drop-inner">
         {paragraphs.map((text, n) => <p key={n} style={{ '--n': n }}>{text}</p>)}
       </div>
@@ -75,6 +78,8 @@ export function LinkRow({ item }) {
   )
 }
 
+// Its visible text is just Copy or Copied, so the label says what it copies,
+// for screen readers and for agents that pick a button by its name.
 function CopyButton({ value }) {
   const [copied, setCopied] = useState(false)
   useEffect(() => {
@@ -91,7 +96,7 @@ function CopyButton({ value }) {
     }
   }
   return (
-    <Button className="when copy" onClick={copy} pendingAnnouncement="" data-copied={copied ? '' : undefined}>
+    <Button className="when copy" onClick={copy} aria-label="Copy email address" pendingAnnouncement="" data-copied={copied ? '' : undefined}>
       <span className="swap" aria-hidden={copied}>Copy</span>
       <span className="swap" aria-hidden={!copied}>Copied</span>
       <span className="sr-only" aria-live="polite">{copied ? 'Email address copied' : ''}</span>

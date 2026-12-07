@@ -14,4 +14,8 @@ All copy lives in `src/content.js`; keep components presentational. The page is 
 
 `src/app/page.jsx` fetches the header weather on the server and is regenerated at most every 15 minutes (`revalidate`); the browser only calls Open-Meteo when that is missing or stale. Inter is self-hosted with `next/font/local` from `src/app/fonts/inter-latin.woff2`, the exact file Google Fonts serves.
 
+## Crawlers and agents
+
+`src/lib/about.js` builds the page's JSON-LD (`app/page.jsx`) and `/llms.txt` (`app/llms.txt/route.js`) from `src/content.js`, so new copy reaches them without extra work. `app/robots.js` and `app/sitemap.js` use `profile.url`, the production address. Collapsible panels use `hiddenUntilFound`, so closed row text stays in the server HTML for crawlers and find in page; keep it when changing `Drop`.
+
 Run `npm run lint`, `npm test` and `npm run build` before opening a pull request. Tests mock `fetch`, so they never reach Open-Meteo.

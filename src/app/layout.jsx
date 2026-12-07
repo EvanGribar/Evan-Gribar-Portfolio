@@ -2,6 +2,7 @@ import '@ui-sdk/core/layer.css'
 import './globals.css'
 import localFont from 'next/font/local'
 import { SpeedInsights } from '@vercel/speed-insights/next'
+import { Analytics } from '@vercel/analytics/next'
 import { seenScript } from '../lib/entrance.js'
 import { profile } from '../content.js'
 
@@ -53,6 +54,7 @@ export default function RootLayout({ children }) {
       <body>
         {children}
         <SpeedInsights />
+        <Analytics />
       </body>
     </html>
   )

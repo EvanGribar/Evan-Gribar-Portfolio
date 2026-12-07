@@ -2,7 +2,7 @@
 
 My professional portfolio focused on business technology, operations, and strategy.
 
-**Website:** https://evan-gribar-portfolio.vercel.app/
+**Website:** https://evangribar.vercel.app/
 
 ## Local development
 

@@ -99,3 +99,11 @@ export const elsewhere = [
   { name: 'GitHub', note: '@EvanGribar', href: 'https://github.com/EvanGribar' },
   { name: 'X', note: '@evangribar', href: 'https://x.com/evangribar' },
 ]
+
+// The not-found page (app/not-found.jsx).
+export const notFound = {
+  title: 'Not found',
+  code: '404',
+  label: 'Not found',
+  home: { name: 'Back home', note: 'nothing lives at this address', href: '/' },
+}

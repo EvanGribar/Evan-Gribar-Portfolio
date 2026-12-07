@@ -1,5 +1,18 @@
 # Changelog
 
+## [2.1.0](https://github.com/EvanGribar/Personal-Website/compare/v2.0.0...v2.1.0) (2026-12-07)
+
+
+### Features
+
+* add an animated dotted 404 page ([#56](https://github.com/EvanGribar/Personal-Website/issues/56)) ([49da56d](https://github.com/EvanGribar/Personal-Website/commit/49da56dfca505a1784db4243d7b147bfedddac26))
+* make the site easier for AI crawlers and agents to read ([#52](https://github.com/EvanGribar/Personal-Website/issues/52)) ([418cbec](https://github.com/EvanGribar/Personal-Website/commit/418cbec1f11ae9b59d0df51e43f7fd51f93d328f))
+
+
+### Bug Fixes
+
+* **content:** refresh site copy from the updated résumé ([#53](https://github.com/EvanGribar/Personal-Website/issues/53)) ([51e1df0](https://github.com/EvanGribar/Personal-Website/commit/51e1df0e572372697f016c0db4e4aa5de06935c8))
+
 ## [2.0.0](https://github.com/EvanGribar/Personal-Website/compare/v1.1.1...v2.0.0) (2026-12-07)
 
 

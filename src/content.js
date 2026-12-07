@@ -98,7 +98,10 @@ export const leadership = [
     name: 'Million Dollar Band',
     note: 'Manager',
     when: '2025 – 2026',
-    detail: ['Logistics support for a 400+ member organization.'],
+    detail: [
+      "Managed logistics for The University of Alabama's 400+ member marching band, helping rehearsals, game days and performances run on schedule.",
+      'Coordinated with directors and fellow staff on equipment, setup and timing in a fast-paced, time-sensitive environment.',
+    ],
   },
 ]
 

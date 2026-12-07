@@ -1,5 +1,33 @@
 # Changelog
 
+## [2.0.0](https://github.com/EvanGribar/Personal-Website/compare/v1.1.1...v2.0.0) (2026-12-07)
+
+
+### ⚠ BREAKING CHANGES
+
+* the GitHub Pages build:gh and deploy scripts are gone; the site builds with next build and deploys on Vercel's Next.js preset.
+
+### Features
+
+* collapse Education into one row, add X, switch email ([#48](https://github.com/EvanGribar/Personal-Website/issues/48)) ([cf32bf9](https://github.com/EvanGribar/Personal-Website/commit/cf32bf975b228d4b087420cb08ae11753bb9fb01))
+* cycle the header status line ([#47](https://github.com/EvanGribar/Personal-Website/issues/47)) ([635a031](https://github.com/EvanGribar/Personal-Website/commit/635a031919123f928216cd924e5100c184882250))
+* darken row text on hover instead of a background highlight ([#44](https://github.com/EvanGribar/Personal-Website/issues/44)) ([e9a6bb5](https://github.com/EvanGribar/Personal-Website/commit/e9a6bb5e99b2dfaed05ebcd0ff8f8f6342236056))
+* minimal favicon and Open Graph image for the redesign ([#42](https://github.com/EvanGribar/Personal-Website/issues/42)) ([f351691](https://github.com/EvanGribar/Personal-Website/commit/f351691a035c3e580eec1237b835c227ab67f570))
+* move the bio into an About row with a + toggle ([#45](https://github.com/EvanGribar/Personal-Website/issues/45)) ([eb687b3](https://github.com/EvanGribar/Personal-Website/commit/eb687b3f1fd79373b4d21c1c8ad400df5844bc0a))
+* move the site to Next.js and build it with ui-sdk ([#30](https://github.com/EvanGribar/Personal-Website/issues/30)) ([1d064b4](https://github.com/EvanGribar/Personal-Website/commit/1d064b43be8ca216144b32bda9e75bd594f15fa3))
+* redesign as a quiet single-column index with motion details ([#25](https://github.com/EvanGribar/Personal-Website/issues/25)) ([0a888c4](https://github.com/EvanGribar/Personal-Website/commit/0a888c4c2ee70f9cb7eff28e3da15e91e39b07f1))
+
+
+### Bug Fixes
+
+* keep every portfolio row on one line ([#43](https://github.com/EvanGribar/Personal-Website/issues/43)) ([0c1da32](https://github.com/EvanGribar/Personal-Website/commit/0c1da320ddce6e5b9ae0102930237b99886da762))
+* smooth the row and bio expand animation ([#46](https://github.com/EvanGribar/Personal-Website/issues/46)) ([0d7eb2a](https://github.com/EvanGribar/Personal-Website/commit/0d7eb2a0c648f1e07ff3bb21ec36701d5eaf472d))
+
+
+### Performance Improvements
+
+* self-host Inter, drop unused ui-sdk theme CSS, fetch weather on the server ([#51](https://github.com/EvanGribar/Personal-Website/issues/51)) ([1af77cc](https://github.com/EvanGribar/Personal-Website/commit/1af77cc91fea5ff2d67ab3d3b7db43550431ccf9))
+
 ## [1.1.1](https://github.com/EvanGribar/Evan-Gribar-Portfolio/compare/v1.1.0...v1.1.1) (2026-12-06)
 
 

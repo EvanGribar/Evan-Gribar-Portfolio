@@ -3,17 +3,20 @@ import './globals.css'
 import localFont from 'next/font/local'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { seenScript } from '../lib/entrance.js'
+import { profile } from '../content.js'
 
 const title = 'Evan Gribar | Business & Technology'
-const description = 'Evan Gribar is an MIS student interested in product management, technology consulting, and business strategy.'
+const description = profile.summary
 const social = 'Professional experience in business technology, operations, and strategy.'
-const url = 'https://evan-gribar-portfolio.vercel.app/'
+const url = profile.url
 
 export const metadata = {
   metadataBase: new URL(url),
   title,
   description,
-  alternates: { canonical: url },
+  // The page as Markdown, for language models and agents (app/llms.txt).
+  alternates: { canonical: url, types: { 'text/markdown': '/llms.txt' } },
+  authors: [{ name: profile.name, url }],
   openGraph: { title, description: social, type: 'website', url },
   twitter: { card: 'summary_large_image', title, description: social },
 }

@@ -90,6 +90,7 @@ export const education = [
       'Management Information Systems major.',
       "Dean's List, Spring 2026.",
       'MIS student staff, as a teaching assistant for MIS 200 in fall 2026.',
+      'Manager in the Million Dollar Band, 2025 – 2026.',
       'Production assistant with Crimson Tide Productions in fall 2026, supporting live collegiate sports broadcasts.',
     ],
   },

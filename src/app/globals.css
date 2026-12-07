@@ -42,7 +42,7 @@ body {
   margin: 0;
   min-width: 20rem;
   overflow-y: scroll;
-  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-inter), system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   font-size: var(--size);
   line-height: var(--lead);
   font-weight: var(--weight);
@@ -79,22 +79,6 @@ html:not(.seen) [data-in] {
   animation: enter 0.6s var(--soft) both;
   animation-delay: calc(var(--i, 0) * 38ms + 60ms);
 }
-
-/* ---------- ui-sdk parts ----------
-   web.css gives ui-sdk parts a default look in its own cascade layer. This
-   site draws its own, so these zero-specificity rules take back what web.css
-   sets and the site's rules don't, and the rules below style the parts. */
-
-:where(.hit, .more, .copy)[data-slot] {
-  display: inline-block; align-items: normal; justify-content: normal; gap: normal;
-  width: auto; height: auto; min-height: 0; border-radius: 0;
-  white-space: normal; user-select: auto;
-}
-:where(.hit, .more, .copy)[data-slot]:hover { background: none; }
-:where(.hit, .more)[data-slot]::before { content: none; }
-:where(.more)[data-slot]::after { content: none; }
-:where(.hit)[data-slot]::after { width: auto; height: auto; background: none; mask: none; rotate: none; flex-shrink: initial; }
-:where(.drop)[data-slot] { color: inherit; font-size: inherit; line-height: inherit; }
 
 /* ---------- Header ---------- */
 

@@ -8,7 +8,9 @@ import Bio from './Bio.jsx'
 import Status from './Status.jsx'
 import { ExpandRow, Group, LinkRow } from './Rows.jsx'
 
-export default function Home() {
+// conditions is the weather the page was built with, if it loaded (see
+// app/page.jsx).
+export default function Home({ conditions = null }) {
   useEffect(() => {
     const t = setTimeout(() => {
       try { sessionStorage.setItem(SEEN_KEY, '1') } catch { /* storage may be blocked */ }
@@ -23,7 +25,7 @@ export default function Home() {
         <header className="head" data-in style={{ '--i': 0 }}>
           <Separator decorative className="rule" />
           <h1>{profile.name}</h1>
-          <Status />
+          <Status initial={conditions} />
         </header>
 
         <Bio />

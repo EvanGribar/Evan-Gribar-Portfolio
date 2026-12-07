@@ -6,12 +6,12 @@ Before using ui-sdk, follow the `ui-sdk` skill if it's installed (`.agents/skill
 
 To build a new component, also search `node_modules/@ui-sdk/react/docs/core.md` by heading (it's large, so don't read it whole), and read `rendering.md` next to it.
 
-The default ui-sdk styles are imported once in `src/app/layout.jsx` (`@ui-sdk/core/web.css`). They sit in the `ui-sdk` cascade layer, so the site's own styles in `src/app/globals.css` win over them.
-
-The site draws its own look, so `src/app/globals.css` has a small "ui-sdk parts" block of zero-specificity rules that take back web.css's defaults on the parts the site uses (`.hit`, `.more`, `.copy`, `.drop`). When you use a new ui-sdk part with the site's own styling, add its class there too. The expanding rows and the bio use `Collapsible`; their panel animation is the `.drop` rules, keyed on `data-starting-style` and `data-ending-style`.
+The site draws its own look, so `src/app/layout.jsx` imports only `@ui-sdk/core/layer.css` (the few rules server-rendered parts need, in the `ui-sdk` cascade layer), not the 87 KB `web.css` default theme. A new ui-sdk part gets no default look: style it in `src/app/globals.css`. The expanding rows and the bio use `Collapsible`; their panel animation is the `.drop` rules, keyed on `data-starting-style` and `data-ending-style`.
 
 ## Project layout
 
-All copy lives in `src/content.js`; keep components presentational. The page is `src/components/Home.jsx`, built from `Status.jsx` (the cycling header status), `Bio.jsx` (the About row) and `Rows.jsx` (groups, expanding rows, link rows and the shared `Drop` panel). Styles are one file, `src/app/globals.css`.
+All copy lives in `src/content.js`; keep components presentational. The page is `src/components/Home.jsx`, built from `Status.jsx` (the cycling header status), `Bio.jsx` (the About row) and `Rows.jsx` (groups, expanding rows, link rows and the shared `Drop` panel). Styles are one file, `src/app/globals.css`. Home stays a client component on purpose: nearly every row is interactive, and a server/client split measured slightly larger (the RSC payload repeats the copy) with no less script work.
+
+`src/app/page.jsx` fetches the header weather on the server and is regenerated at most every 15 minutes (`revalidate`); the browser only calls Open-Meteo when that is missing or stale. Inter is self-hosted with `next/font/local` from `src/app/fonts/inter-latin.woff2`, the exact file Google Fonts serves.
 
 Run `npm run lint`, `npm test` and `npm run build` before opening a pull request. Tests mock `fetch`, so they never reach Open-Meteo.

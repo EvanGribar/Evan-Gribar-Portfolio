@@ -4,7 +4,8 @@
 //   wind     "9 mph NW" (or "calm")
 //   sun      { label: 'Sunset', text: '4:58 PM' }, or tomorrow's sunrise once
 //            the sun has set
-// Any of them can be missing; the whole thing is null if it can't load.
+// Any of them can be missing; the whole thing is null if it can't load. at is
+// when they were fetched (ms since the epoch).
 
 const WORDS = [
   [[0], 'clear'],
@@ -71,6 +72,7 @@ export async function fetchConditions([latitude, longitude], timeZone, signal) {
       weather: describeWeather(current?.temperature_2m, current?.weather_code),
       wind: describeWind(current?.wind_speed_10m, current?.wind_direction_10m),
       sun: describeSun(current?.time, daily),
+      at: Date.now(),
     }
   } catch {
     return null

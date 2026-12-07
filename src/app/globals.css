@@ -184,6 +184,28 @@ li .drop-inner > p + p { padding-top: 0; }
 .copy[data-copied] .swap + .swap { opacity: 1; transform: none; color: var(--ink); }
 @media (hover: hover) { .copy:hover { color: var(--ink); } }
 
+/* ---------- Not found ---------- */
+
+.lost .title { color: var(--ink); }
+.lost .code { color: var(--dim); font-variant-numeric: tabular-nums; }
+@media (hover: hover) { .lost .title { transition: color 0.2s ease; } .lost .title:hover { color: var(--dim); } }
+
+/* The dotted 404 (Dots.jsx). The canvas bleeds past the column by --bleed on
+   every side, so dots pushed off the letters near an edge stay visible. */
+.dots { position: relative; aspect-ratio: 2.4; margin: 4.5rem 0 3.5rem; }
+.dots canvas {
+  --bleed: 24px;
+  position: absolute;
+  top: calc(var(--bleed) * -1);
+  left: calc(var(--bleed) * -1);
+  width: calc(100% + var(--bleed) * 2);
+  height: calc(100% + var(--bleed) * 2);
+  color: var(--ink);
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
 /* ---------- Small screens ---------- */
 
 @media (max-width: 560px) {
@@ -202,6 +224,8 @@ li .drop-inner > p + p { padding-top: 0; }
   .note { display: block; }
   .when { position: absolute; top: 0; right: 0; padding-top: 0.25rem; }
   li .drop-inner > p { padding-top: 0.25rem; }
+  .dots { margin: 3.5rem 0 2.5rem; }
+  .dots canvas { --bleed: 14px; }
 }
 
 /* ---------- Reduced motion ---------- */

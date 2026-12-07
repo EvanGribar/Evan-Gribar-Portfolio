@@ -7,7 +7,7 @@ export const profile = {
   url: 'https://evangribar.vercel.app/',
   // The search and link-preview description, and the summary in the page's
   // structured data. Third person, unlike the intro.
-  summary: 'Evan Gribar is an MIS student interested in product management, technology consulting, and business strategy.',
+  summary: 'Evan Gribar is a business information systems student headed to Pitt Business, interested in product management, technology consulting, and business strategy.',
   location: 'Pittsburgh, PA',
   timeZone: 'America/New_York',
   // Used for the weather in the header status. Latitude, longitude.

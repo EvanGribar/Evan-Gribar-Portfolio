@@ -23,7 +23,7 @@ test('closed rows keep their details in the page, findable', () => {
   render(<Home />)
   const row = screen.getByRole('button', { name: /Mystical Dream Travel/ })
   const panel = document.getElementById(row.getAttribute('aria-controls'))
-  expect(panel).toHaveTextContent(/website platform migration/)
+  expect(panel).toHaveTextContent(/website modernization/)
   expect(panel).toHaveAttribute('hidden', 'until-found')
 })
 

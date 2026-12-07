@@ -81,7 +81,7 @@ export const education = [
     note: 'MIS',
     when: '2025 – 2026',
     detail: [
-      'Management Information Systems major with a minor in Business Cyber Security.',
+      'Management Information Systems major.',
       "Dean's List, Spring 2026.",
     ],
   },

@@ -7,10 +7,10 @@ export const profile = {
   // Used for the weather in the header status. Latitude, longitude.
   coords: [40.4406, -79.9959],
   intro:
-    "I'm an MIS student at The University of Alabama, interested in product management, technology consulting, and business strategy.",
+    "I'm a business information systems student headed to Pitt Business, interested in product management, technology consulting, and business strategy.",
   more: [
-    "I study Management Information Systems with a minor in Business Cyber Security, and I'm pursuing opportunities in product management and technology consulting.",
-    "Alongside coursework, I've supported instruction, evaluated technology solutions, improved digital operations, and advised customers on technology decisions. I'm interested in how organizations identify problems and turn business needs into practical solutions.",
+    "I'm transferring to the University of Pittsburgh's School of Business in Fall 2027 to study Business Information Systems, after starting in MIS at The University of Alabama.",
+    "So far I've led a website modernization, helped teach a 120-student business analytics course, and advised customers on technology decisions. I'm interested in how organizations identify problems and turn business needs into practical solutions.",
   ],
 }
 
@@ -40,40 +40,49 @@ export const work = [
   {
     name: 'The University of Alabama',
     note: 'MIS 200 TA',
-    when: 'Aug 2026 – Present',
+    when: 'Aug 2026 – Dec 2026',
     detail: [
-      'Guide 100+ undergraduate students in management information systems, business processes, data analysis, and applied business technology.',
-      'Collaborate with faculty and teaching staff to evaluate course materials, validate assignments and exams, and identify opportunities to improve the student learning experience. Translate technical and analytical concepts into practical business applications.',
+      'Supported about 120 undergraduate business students in an introductory management information systems course.',
+      'Evaluated Excel-based business analytics assignments and case studies, and helped with course administration, grading, and quality assurance.',
     ],
   },
   {
     name: 'Mystical Dream Travel',
-    note: 'Technology Intern',
-    when: 'May 2026 – Present',
+    note: 'Tech Strategy Intern',
+    when: 'Summer 2026',
     detail: [
-      'Evaluate business requirements, technology platforms, and digital improvement opportunities to enhance customer experience and operational efficiency.',
-      'Contributed to a website platform migration that improved usability and scalability while reducing annual provider costs by approximately 40%. Translate business needs into practical technology solutions that support long-term business objectives.',
+      'Led website modernization and digital transformation work, improving the mobile experience, search visibility, digital infrastructure, and business processes.',
+      'Evaluated technology providers and implemented solutions that reduced annual provider costs by about 40%, keeping technology spending aligned with business objectives.',
     ],
   },
   {
     name: 'Target',
     note: 'Tech Consultant',
-    when: 'May 2024 – Apr 2026',
+    when: 'May 2024 – Present',
     detail: [
-      'Identified customer needs, evaluated consumer technology solutions, and gave recommendations based on product capabilities, budget, and individual use cases.',
-      'Communicated technical concepts and product trade-offs to customers with varying levels of experience, and collaborated across departments on inventory, fulfillment, and customer experience in a high-volume retail environment.',
+      'Advise customers on consumer technology, recommending products based on capabilities, budget, and individual use cases.',
+      'Support retail operations, merchandising, customer experience, and sales in a high-volume store.',
     ],
   },
 ]
 
 export const education = [
   {
+    name: 'University of Pittsburgh',
+    note: 'BIS',
+    when: '2027 – 2029',
+    detail: [
+      'Admitted transfer to the School of Business, starting Fall 2027.',
+      'Business Information Systems major, expected to graduate in May 2029.',
+    ],
+  },
+  {
     name: 'The University of Alabama',
     note: 'MIS',
-    when: '2025 – Present',
+    when: '2025 – 2026',
     detail: [
       'Management Information Systems major with a minor in Business Cyber Security.',
-      'Planning to transfer to Pitt Business in Fall 2027.',
+      "Dean's List, Spring 2026.",
     ],
   },
 ]

@@ -21,7 +21,7 @@ test('work rows expand to show details', () => {
 
 test('bio toggle reveals more about Evan', () => {
   render(<Home />)
-  const more = screen.getByRole('button', { name: /MIS student/ })
+  const more = screen.getByRole('button', { name: /information systems student/ })
   fireEvent.click(more)
   expect(more).toHaveAttribute('aria-expanded', 'true')
 })

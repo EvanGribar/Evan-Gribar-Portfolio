@@ -23,7 +23,7 @@ test('closed rows keep their details in the page, findable', () => {
   render(<Home />)
   const row = screen.getByRole('button', { name: /Mystical Dream Travel/ })
   const panel = document.getElementById(row.getAttribute('aria-controls'))
-  expect(panel).toHaveTextContent(/website platform migration/)
+  expect(panel).toHaveTextContent(/website modernization/)
   expect(panel).toHaveAttribute('hidden', 'until-found')
 })
 
@@ -34,7 +34,7 @@ test('the copy button says what it copies', () => {
 
 test('bio toggle reveals more about Evan', () => {
   render(<Home />)
-  const more = screen.getByRole('button', { name: /MIS student/ })
+  const more = screen.getByRole('button', { name: /information systems student/ })
   fireEvent.click(more)
   expect(more).toHaveAttribute('aria-expanded', 'true')
 })

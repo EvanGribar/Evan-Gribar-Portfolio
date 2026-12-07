@@ -22,7 +22,7 @@ describe('JSON-LD', () => {
     expect(data['@type']).toBe('ProfilePage')
     expect(data.mainEntity).toMatchObject({ '@type': 'Person', name: profile.name, url: profile.url })
     expect(data.mainEntity.sameAs).toContain('https://github.com/EvanGribar')
-    expect(data.mainEntity.worksFor.map((org) => org.name)).toContain('The University of Alabama')
+    expect(data.mainEntity.worksFor.map((org) => org.name)).toContain('Target')
   })
 
   it('cannot close its script tag', () => {

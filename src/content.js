@@ -15,7 +15,7 @@ export const profile = {
   intro:
     "I'm a business information systems student headed to Pitt Business, interested in product management, technology consulting, and business strategy.",
   more: [
-    "I'm transferring to the University of Pittsburgh's School of Business in Fall 2027 to study Business Information Systems, after starting in MIS at The University of Alabama.",
+    "I'm transferring to the University of Pittsburgh's School of Business in Fall 2027 to study Business Information Systems and Finance, after starting in MIS at The University of Alabama.",
     "So far I've led a website modernization, helped teach a 120-student business analytics course, and advised customers on technology decisions. I'm interested in how organizations identify problems and turn business needs into practical solutions.",
   ],
 }
@@ -75,11 +75,11 @@ export const work = [
 export const education = [
   {
     name: 'University of Pittsburgh',
-    note: 'BIS',
+    note: 'BIS & Finance',
     when: '2027 – 2029',
     detail: [
       'Admitted transfer to the School of Business, starting Fall 2027.',
-      'Business Information Systems major, expected to graduate in May 2029.',
+      'Planning a dual major in Business Information Systems and Finance, expected to graduate in May 2029.',
     ],
   },
   {
@@ -89,6 +89,7 @@ export const education = [
     detail: [
       'Management Information Systems major.',
       "Dean's List, Spring 2026.",
+      'Production assistant with Crimson Tide Productions in fall 2026, supporting live collegiate sports broadcasts.',
     ],
   },
 ]
@@ -96,7 +97,7 @@ export const education = [
 export const leadership = [
   {
     name: 'Million Dollar Band',
-    note: 'Band Manager',
+    note: 'Manager',
     when: '2025 – 2026',
     detail: ['Logistics support for a 400+ member organization.'],
   },

@@ -43,6 +43,7 @@ export default function Dots({ text }) {
     let spare = 0
     let pointer = null
     let ready = false
+    let active = false // whether the last physics step saw anything move
     let closed = false
 
     const family = () => getComputedStyle(canvas).fontFamily
@@ -157,17 +158,19 @@ export default function Dots({ text }) {
       spare = Math.min(spare + (now - last), STEP * 4)
       last = now
       const age = now - born
-      let moving = false
+      // On a display faster than 60 Hz some frames run no step at all, so
+      // keep the last step's answer rather than reading those as "at rest".
       while (spare >= STEP) {
-        moving = step(age)
+        active = step(age)
         spare -= STEP
       }
       draw(age)
-      if (moving || age < 1200) frame = requestAnimationFrame(tick)
+      if (active || age < 1200) frame = requestAnimationFrame(tick)
     }
 
     function wake() {
       if (frame || still.matches || !ready) return
+      active = true
       last = performance.now()
       frame = requestAnimationFrame(tick)
     }

@@ -61,13 +61,6 @@
       "sourceType": "github",
       "computedHash": "2e9a16d34daceeb43ba48f64538bd7035ae68c685ffac8a168ab16f290180c51"
     },
-    "interrupt-ui": {
-      "source": "emilkowalski/skills",
-      "sourceType": "github",
-      "skillPath": "skills/interrupt-ui/SKILL.md",
-      "commit": "fba220cc17cf5699e925e6b7eac006c36eed0d00",
-      "computedHash": "9cc45ce081b24571ca397bc9978c6567827b3ad032b57318c01da187310cd939"
-    },
     "layout": {
       "source": "pbakaus/impeccable",
       "sourceType": "github",

@@ -117,3 +117,17 @@ test('header status drops stale built-in weather that fails to refresh', async (
     vi.useRealTimers()
   }
 })
+
+test('the entrance animation comes off once it has played', async () => {
+  vi.useFakeTimers()
+  document.documentElement.classList.remove('seen')
+  try {
+    render(<Home />)
+    expect(document.documentElement).not.toHaveClass('seen')
+    await act(async () => { vi.advanceTimersByTime(1200) })
+    expect(document.documentElement).toHaveClass('seen')
+  } finally {
+    document.documentElement.classList.remove('seen')
+    vi.useRealTimers()
+  }
+})

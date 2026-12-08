@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.1.1](https://github.com/EvanGribar/Personal-Website/compare/v2.1.0...v2.1.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* stop rows staying blurred after the entrance on iOS Safari ([#57](https://github.com/EvanGribar/Personal-Website/issues/57)) ([f6f4b78](https://github.com/EvanGribar/Personal-Website/commit/f6f4b787973249551fe2978962914074c172408e))
+
 ## [2.1.0](https://github.com/EvanGribar/Personal-Website/compare/v2.0.0...v2.1.0) (2026-12-07)
 
 

@@ -72,11 +72,15 @@ button { appearance: none; margin: 0; padding: 0; border: 0; background: none; c
 
 /* ---------- Entrance: rows fade up one after another, once per session ---------- */
 
+/* The fill is backwards, not both: a finished animation stops styling the row,
+   so it never keeps a filter. On iOS Safari, rows were left stuck blurred while
+   the filter animation held its end state. Once every row has played, the page
+   adds .seen and the animation comes off entirely (endEntrance in entrance.js). */
 @keyframes enter {
   from { opacity: 0; transform: translateY(6px); filter: blur(2px); }
 }
 html:not(.seen) [data-in] {
-  animation: enter 0.6s var(--soft) both;
+  animation: enter 0.6s var(--soft) backwards;
   animation-delay: calc(var(--i, 0) * 38ms + 60ms);
 }
 
@@ -84,7 +88,7 @@ html:not(.seen) [data-in] {
 
 .head { position: relative; display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
 .rule { position: absolute; left: 0; right: 0; bottom: -0.625rem; height: 1px; background: var(--rule); transform-origin: left; }
-html:not(.seen) .rule { animation: draw-rule 0.9s var(--open) 0.12s both; }
+html:not(.seen) .rule { animation: draw-rule 0.9s var(--open) 0.12s backwards; }
 @keyframes draw-rule { from { transform: scaleX(0); } }
 
 /* status: every item shares one grid cell, so the box keeps the widest

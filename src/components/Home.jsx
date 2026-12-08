@@ -3,7 +3,7 @@
 import { useEffect } from 'react'
 import { Separator } from '@ui-sdk/react/separator'
 import { profile, work, education, leadership, elsewhere } from '../content.js'
-import { SEEN_KEY } from '../lib/entrance.js'
+import { ENTRANCE_MS, SEEN_KEY, endEntrance } from '../lib/entrance.js'
 import Bio from './Bio.jsx'
 import Status from './Status.jsx'
 import { ExpandRow, Group, LinkRow } from './Rows.jsx'
@@ -14,7 +14,8 @@ export default function Home({ conditions = null }) {
   useEffect(() => {
     const t = setTimeout(() => {
       try { sessionStorage.setItem(SEEN_KEY, '1') } catch { /* storage may be blocked */ }
-    }, 1200)
+      endEntrance()
+    }, ENTRANCE_MS)
     return () => clearTimeout(t)
   }, [])
 

@@ -80,25 +80,28 @@ export function LinkRow({ item }) {
 
 // Its visible text is just Copy or Copied, so the label says what it copies,
 // for screen readers and for agents that pick a button by its name.
+// copied counts the clicks since it last showed Copy, so every click restarts
+// the 1.6 s hold: a second click just before it ends keeps Copied up instead
+// of flipping back to Copy straight away.
 function CopyButton({ value }) {
-  const [copied, setCopied] = useState(false)
+  const [copied, setCopied] = useState(0)
   useEffect(() => {
     if (!copied) return
-    const t = setTimeout(() => setCopied(false), 1600)
+    const t = setTimeout(() => setCopied(0), 1600)
     return () => clearTimeout(t)
   }, [copied])
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(value)
-      setCopied(true)
+      setCopied((n) => n + 1)
     } catch {
       window.location.href = `mailto:${value}`
     }
   }
   return (
     <Button className="when copy" onClick={copy} aria-label="Copy email address" pendingAnnouncement="" data-copied={copied ? '' : undefined}>
-      <span className="swap" aria-hidden={copied}>Copy</span>
-      <span className="swap" aria-hidden={!copied}>Copied</span>
+      <span className="swap" aria-hidden={copied > 0}>Copy</span>
+      <span className="swap" aria-hidden={copied === 0}>Copied</span>
       <span className="sr-only" aria-live="polite">{copied ? 'Email address copied' : ''}</span>
     </Button>
   )

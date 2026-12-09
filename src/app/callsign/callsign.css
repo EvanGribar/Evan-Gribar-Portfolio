@@ -1,0 +1,77 @@
+/* Styles for the Callsign page only, so the home page's stylesheet stays the same size. */
+
+/* ---------- Callsign page ---------- */
+
+.back { color: var(--dim); transition: color 0.2s ease; }
+@media (hover: hover) { .back:hover { color: var(--ink); } }
+.intro { color: var(--ink); text-wrap: pretty; }
+.story { margin-top: 2.25rem; }
+.story:first-of-type { margin-top: 2.25rem; }
+.prose { display: flex; flex-direction: column; gap: 0.75rem; padding-top: 0.1875rem; max-width: 28rem; color: var(--dim); text-wrap: pretty; }
+.prose .demo { margin-top: 0.75rem; }
+
+/* Faux product screens. Steps ([data-step]) rise in one after another once
+   the demo scrolls into view (Reveal sets data-play); before that they wait,
+   paused, on their first frame. Nothing blinks or pulses: each step plays
+   once and stays. */
+.demo { --surface: color-mix(in srgb, var(--ink) 3%, var(--bg)); --line: var(--rule); font-size: 0.8125rem; line-height: 1.2rem; color: var(--ink); }
+.demo [data-step] { animation: step 0.7s var(--soft) backwards; animation-delay: calc(var(--d, 0) * 1ms); animation-play-state: paused; }
+.demo[data-play] [data-step] { animation-play-state: running; }
+@keyframes step { from { opacity: 0; transform: translateY(6px); filter: blur(2px); } }
+.demo p { margin: 0; }
+.demo b { font-weight: inherit; }
+.demo .bar { display: block; height: 0.5rem; border-radius: 0.25rem; background: color-mix(in srgb, var(--ink) 9%, var(--bg)); }
+.demo .bars { display: flex; flex-direction: column; gap: 0.5rem; }
+.demo .eyebrow, .demo .out span, .demo .alert-code span, .demo .line-swap em { color: var(--dim); font-style: normal; }
+.demo .chip, .demo .out b, .demo .cmd, .demo .alert-code b { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 0.75rem; letter-spacing: 0; }
+.demo .chip { display: inline-block; padding: 0 0.4rem; border: 1px solid var(--line); border-radius: 5px; margin-left: 0.25rem; }
+
+.demo .win { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); overflow: hidden; }
+.demo .win-bar { display: flex; align-items: center; gap: 0.3125rem; padding: 0.5625rem 0.75rem; border-bottom: 1px solid var(--line); color: var(--dim); }
+.demo .win-bar i { width: 0.5rem; height: 0.5rem; border-radius: 50%; border: 1px solid var(--line); }
+.demo .win-bar span { margin-left: 0.5rem; }
+.demo .win-body { display: flex; flex-direction: column; gap: 1rem; padding: 1.25rem 1.25rem 1.5rem; }
+.demo .pay { align-self: flex-start; padding: 0.25rem 0.875rem; border-radius: 7px; background: var(--ink); color: var(--bg); }
+.demo .alert { padding: 0.75rem 0.875rem; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+.demo .alert-code { display: flex; gap: 0.5rem; align-items: baseline; margin-top: 0.125rem !important; }
+.demo .alert-code b { color: var(--ink); }
+
+.demo .stack { display: flex; flex-direction: column; align-items: stretch; }
+.demo .card { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); padding: 0.875rem 1rem; }
+.demo .ticket p { margin-top: 0.125rem; }
+.demo .wire { align-self: center; width: 1px; height: 1.5rem; background: var(--faint); transform-origin: top; }
+.demo .wire[data-step] { animation-name: draw; }
+@keyframes draw { from { transform: scaleY(0); } }
+.demo .term { display: flex; flex-direction: column; gap: 0.125rem; }
+.demo .cmd { color: var(--ink); margin-bottom: 0.375rem !important; }
+.demo .cmd span { color: var(--dim); }
+.demo .out { display: grid; grid-template-columns: 5rem minmax(0, 1fr); }
+.demo .out b { overflow-wrap: anywhere; }
+.demo .out.hot b { color: var(--ink); }
+.demo .out:not(.hot) b { color: var(--dim); }
+
+.demo .line-swap { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); align-items: baseline; padding-block: 0.25rem; }
+.demo .line-swap + .line-swap { border-top: 1px solid var(--line); }
+.demo .line-swap.keep { grid-template-columns: 4.5rem auto 1fr; gap: 0; }
+.demo .line-swap.keep .chip { margin-left: 0; }
+.demo .line-swap em { margin-left: 0.75rem; }
+.demo .swap-cell { display: grid; }
+.demo .swap-cell > b { grid-area: 1 / 1; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 0.75rem; overflow-wrap: anywhere; }
+.demo .swap-cell > .now { animation-name: swap-in; animation-fill-mode: backwards; }
+@keyframes swap-in { from { opacity: 0; transform: translateY(0.55em); filter: blur(3px); } }
+/* the old text lifts away as the new one arrives */
+.demo .swap-cell > .was { animation: swap-out 0.7s var(--glide) forwards; animation-delay: calc(var(--d-out, 0) * 1ms); animation-play-state: paused; }
+.demo[data-play] .swap-cell > .was { animation-play-state: running; }
+.demo .line-swap:nth-child(1) .was { --d-out: 1500; }
+.demo .line-swap:nth-child(2) .was { --d-out: 1900; }
+@keyframes swap-out { to { opacity: 0; transform: translateY(-0.55em); filter: blur(3px); } }
+
+@media (max-width: 560px) {
+  .story { margin-top: 2rem; }
+  .prose { max-width: none; }
+  .demo .win-body { padding: 1rem 1rem 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo [data-step], .demo .swap-cell > .was { animation: none !important; }
+  .demo .swap-cell > .was { opacity: 0; }
+}

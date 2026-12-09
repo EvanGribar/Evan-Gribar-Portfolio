@@ -93,7 +93,7 @@ export const education = [
   },
 ]
 
-// Open-source projects. Rows link to the repo. The date slot shows the star
+// Open-source projects. Rows link to the project's page on this site. The date slot shows the star
 // count once it reaches starsFrom (fetched on the server, see lib/github.js),
 // and until then the release in `when`, so a young repo never reads "0".
 export const projects = {
@@ -104,7 +104,7 @@ export const projects = {
       note: 'an open source tool for stable error codes',
       when: 'v0.3.1',
       repo: 'EvanGribar/Callsign',
-      href: 'https://github.com/EvanGribar/Callsign',
+      href: '/callsign',
       summary: 'Gives errors stable codes, with a CLI and agent skills.',
     },
   ],

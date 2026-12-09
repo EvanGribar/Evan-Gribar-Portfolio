@@ -2,6 +2,7 @@
 // AI crawlers and agents: the JSON-LD in the page and /llms.txt. Both are
 // built from content.js, so they never drift from what the page says.
 import { profile, work, education, projects, elsewhere } from '../content.js'
+import { callsign } from '../callsign.js'
 
 const current = (item) => /present/i.test(item.when ?? '')
 const [city, region] = profile.location.split(',').map((part) => part.trim())
@@ -61,8 +62,13 @@ export function llmsTxt() {
     entries(education),
     '## Projects',
     '',
-    ...projects.items.map((item) => `- [${item.name}](${item.href}): ${item.summary}`),
+    ...projects.items.map((item) => `- [${item.name}](${new URL(item.href, profile.url).href}): ${item.summary} Source: ${callsign.repo}`),
     '',
+    `## Callsign, in plain language (${new URL(callsign.path, profile.url).href})`,
+    '',
+    callsign.intro,
+    '',
+    ...callsign.sections.flatMap((section) => [`### ${section.label}`, '', ...section.text.flatMap((text) => [text, ''])]),
     '## Contact',
     '',
     ...elsewhere.map((item) => `- [${item.name}](${item.href}): ${item.note}`),

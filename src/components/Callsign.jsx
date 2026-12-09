@@ -58,9 +58,11 @@ export default function Callsign() {
           <aside className="footnote" id={`fn-${callsign.footnote.mark}`} data-reveal aria-label="Footnote">
             <span className="foot-label">Footnote</span>
             <p>
-              <a className="fn-back" href={`#fnref-${callsign.footnote.mark}`} aria-label="Back to where this is mentioned">{callsign.footnote.mark}</a>
-              {' '}{callsign.footnote.text}
-              {' '}<a className="fn-return" href={`#fnref-${callsign.footnote.mark}`} aria-label="Back to where this is mentioned">↩</a>
+              <a className="fn-line" href={`#fnref-${callsign.footnote.mark}`} aria-label={`${callsign.footnote.text} Back to where this is mentioned.`}>
+                <sup>{callsign.footnote.mark}</sup>
+                <span>{callsign.footnote.text}</span>
+                <span className="fn-return" aria-hidden="true">↩</span>
+              </a>
             </p>
           </aside>
         </article>

@@ -53,9 +53,11 @@
 .demo figcaption sup a { padding: 0 0.125rem; color: var(--dim); text-decoration: underline; text-underline-offset: 2px; }
 .demo figcaption sup a { scroll-margin-top: 12rem; }
 .footnote { scroll-margin-top: 6rem; }
-.footnote .fn-back, .footnote .fn-return { color: var(--ink); }
-.footnote .fn-back { font-size: 0.625rem; vertical-align: 0.35em; text-decoration: underline; text-underline-offset: 2px; }
-.footnote .fn-return { padding-left: 0.125rem; text-decoration: none; }
+.footnote .fn-line { display: flex; gap: 0.5rem; align-items: baseline; color: inherit; text-decoration: none; padding: 0.25rem 0; cursor: pointer; transition: color 0.2s ease; }
+.footnote .fn-line > span:not(.fn-return) { flex: 1; }
+.footnote .fn-line:hover, .footnote .fn-line:focus-visible { color: var(--ink); }
+.footnote .fn-return { transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1); }
+.footnote .fn-line:hover .fn-return { transform: translateX(-2px); }
 .footnote:target p { color: var(--ink); }
 .footnote p { transition: color 0.4s ease; }
 .footnote { margin-top: 3rem; }

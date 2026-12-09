@@ -1,7 +1,7 @@
 // Machine-readable versions of the copy in content.js, for search engines,
 // AI crawlers and agents: the JSON-LD in the page and /llms.txt. Both are
 // built from content.js, so they never drift from what the page says.
-import { profile, work, education, leadership, projects, elsewhere } from '../content.js'
+import { profile, work, education, projects, elsewhere } from '../content.js'
 
 const current = (item) => /present/i.test(item.when ?? '')
 const [city, region] = profile.location.split(',').map((part) => part.trim())
@@ -59,9 +59,6 @@ export function llmsTxt() {
     '## Education',
     '',
     entries(education),
-    '## Leadership',
-    '',
-    entries(leadership),
     '## Projects',
     '',
     ...projects.items.map((item) => `- [${item.name}](${item.href}): ${item.summary}`),

@@ -5,7 +5,7 @@ import Home from './Home.jsx'
 test('renders the name and every section', () => {
   render(<Home />)
   expect(screen.getByRole('heading', { level: 1, name: 'Evan Gribar' })).toBeInTheDocument()
-  for (const label of ['Work', 'Education', 'Leadership', 'Projects', 'Elsewhere']) {
+  for (const label of ['Work', 'Education', 'Projects', 'Elsewhere']) {
     expect(screen.getByRole('heading', { level: 2, name: label })).toBeInTheDocument()
   }
 })

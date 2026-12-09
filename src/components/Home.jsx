@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react'
 import { Separator } from '@ui-sdk/react/separator'
-import { profile, work, education, leadership, projects, elsewhere } from '../content.js'
+import { profile, work, education, projects, elsewhere } from '../content.js'
 import { ENTRANCE_MS, SEEN_KEY, endEntrance } from '../lib/entrance.js'
 import Bio from './Bio.jsx'
 import Status from './Status.jsx'
@@ -39,11 +39,7 @@ export default function Home({ conditions = null, stars = {} }) {
           {education.map((item) => <ExpandRow key={item.name} item={item} />)}
         </Group>
 
-        <Group label="Leadership" index={7}>
-          {leadership.map((item) => <ExpandRow key={item.name} item={item} />)}
-        </Group>
-
-        <Group label="Projects" index={9}>
+        <Group label="Projects" index={7}>
           {projects.items.map((item) => (
             <LinkRow
               key={item.name}
@@ -52,7 +48,7 @@ export default function Home({ conditions = null, stars = {} }) {
           ))}
         </Group>
 
-        <Group label="Elsewhere" index={11}>
+        <Group label="Elsewhere" index={9}>
           {elsewhere.map((item) => <LinkRow key={item.name} item={item} />)}
         </Group>
       </main>

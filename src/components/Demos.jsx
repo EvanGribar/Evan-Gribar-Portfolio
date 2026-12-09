@@ -13,9 +13,9 @@ function Lines({ widths }) {
 }
 
 // The customer's screen: a failed payment whose error now carries a code.
-function CodeDemo({ d }) {
+function CodeDemo({ d, caption }) {
   return (
-    <Reveal className="demo-code" role="img" aria-label={`A checkout screen. The error reads: ${d.message} ${d.codeLabel}: ${d.code}.`}>
+    <Reveal className="demo-code" crop caption={caption} role="img" aria-label={`A checkout screen. The error reads: ${d.message} ${d.codeLabel}: ${d.code}.`}>
       <div className="win" aria-hidden="true">
         <div className="win-bar"><i /><i /><i /><span>{d.window}</span></div>
         <div className="win-body">
@@ -32,9 +32,9 @@ function CodeDemo({ d }) {
 }
 
 // A ticket carrying the code, and the one command that finds its place.
-function LookupDemo({ d }) {
+function LookupDemo({ d, caption }) {
   return (
-    <Reveal className="demo-lookup" role="img" aria-label={`A support ticket reads: ${d.said} ${d.code}. Running ${d.command} answers with ${d.rows.map((r) => r.join(' ')).join(', ')}.`}>
+    <Reveal className="demo-lookup" caption={caption} role="img" aria-label={`A support ticket reads: ${d.said} ${d.code}. Running ${d.command} answers with ${d.rows.map((r) => r.join(' ')).join(', ')}.`}>
       <div className="stack" aria-hidden="true">
         <div className="card ticket">
           <span className="eyebrow">{d.ticket}</span>
@@ -53,9 +53,9 @@ function LookupDemo({ d }) {
 }
 
 // The same code before and after a file move and a reworded message.
-function StableDemo({ d }) {
+function StableDemo({ d, caption }) {
   return (
-    <Reveal className="demo-stable" role="img" aria-label={`The file ${d.before.file} is renamed to ${d.after.file} and its message reworded, but the code ${d.code} stays the same.`}>
+    <Reveal className="demo-stable" caption={caption} role="img" aria-label={`The file ${d.before.file} is renamed to ${d.after.file} and its message reworded, but the code ${d.code} stays the same.`}>
       <div className="card" aria-hidden="true">
         <p className="line-swap">
           <span className="eyebrow">File</span>
@@ -83,7 +83,7 @@ function StableDemo({ d }) {
 
 const demos = { code: CodeDemo, lookup: LookupDemo, stable: StableDemo }
 
-export default function Demo({ name, data }) {
+export default function Demo({ name, data, caption }) {
   const Component = demos[name]
-  return <Component d={data} />
+  return <Component d={data} caption={caption} />
 }

@@ -2,19 +2,46 @@
 
 /* ---------- Callsign page ---------- */
 
+/* One narrow column, set like an essay: a three-part header (author, title,
+   date), a lede, sections whose labels run into a hairline, and demos in
+   tinted panels with a caption. */
+.essay-head { display: grid; grid-template-columns: var(--label) minmax(0, 1fr) auto; align-items: baseline; gap: 0 1rem; }
+.essay-head h1 { font-weight: 500; }
 .back { color: var(--dim); transition: color 0.2s ease; }
 @media (hover: hover) { .back:hover { color: var(--ink); } }
-.intro { color: var(--ink); text-wrap: pretty; }
-.story { margin-top: 2.25rem; }
-.story:first-of-type { margin-top: 2.25rem; }
-.prose { display: flex; flex-direction: column; gap: 0.75rem; padding-top: 0.1875rem; max-width: 28rem; color: var(--dim); text-wrap: pretty; }
-.prose .demo { margin-top: 0.75rem; }
+.date { color: var(--dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.essay article { margin-top: 2.25rem; }
+.essay article > p, .essay article section > p { margin-top: 1.5rem; text-wrap: pretty; }
+.essay article > p:first-child { margin-top: 0; }
+.essay article h2 { display: flex; align-items: center; gap: 0.75rem; margin-top: 3.5rem; font-weight: 560; color: var(--ink); }
+.essay article h2::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
+.essay article section > h2 + p { margin-top: 1.25rem; }
+
+.demo { margin: 2.5rem 0 3rem; }
+.panel { position: relative; overflow: hidden; padding: 2.25rem 1.75rem; border-radius: 12px; background: color-mix(in srgb, var(--ink) 4%, var(--bg)); }
+.demo figcaption { margin-top: 1rem; color: var(--faint); font-size: 0.75rem; line-height: 1rem; text-align: center; }
+.replay { position: absolute; top: 0.625rem; right: 0.875rem; color: var(--faint); font-size: 0.75rem; line-height: 1rem; transition: color 0.2s ease; }
+@media (hover: hover) { .replay:hover { color: var(--ink); } }
+.replay:focus-visible { color: var(--ink); }
+
+/* a window pinned to the corner that runs off the right and bottom edges */
+.panel.crop { padding: 2.25rem 0 0 1.75rem; }
+.crop .win { margin-right: -3rem; border-right: 0; border-bottom: 0; border-radius: 10px 0 0 0; }
+.crop .win-body { padding-bottom: 2.5rem; }
+
+.term-block { margin: 1.5rem 0 0; border-radius: 12px; background: color-mix(in srgb, var(--ink) 4%, var(--bg)); overflow: hidden; }
+.term-bar { padding: 0.5rem 1rem; border-bottom: 1px solid var(--rule); color: var(--dim); font-size: 0.75rem; line-height: 1rem; }
+.term-block pre { margin: 0; padding: 0.875rem 1rem; overflow-x: auto; font: 0.75rem/1.25rem ui-monospace, 'SF Mono', Menlo, Consolas, monospace; letter-spacing: 0; }
+
+.links { margin: 1rem calc(var(--pad) * -1) 0; }
+.links .hit { display: inline-block; }
 
 /* Faux product screens. Steps ([data-step]) rise in one after another once
    the demo scrolls into view (Reveal sets data-play); before that they wait,
    paused, on their first frame. Nothing blinks or pulses: each step plays
    once and stays. */
-.demo { --surface: color-mix(in srgb, var(--ink) 3%, var(--bg)); --line: var(--rule); font-size: 0.8125rem; line-height: 1.2rem; color: var(--ink); }
+.demo { --surface: var(--bg); --line: var(--rule); font-size: 0.8125rem; line-height: 1.2rem; color: var(--ink); }
 .demo [data-step] { animation: step 0.7s var(--soft) backwards; animation-delay: calc(var(--d, 0) * 1ms); animation-play-state: paused; }
 .demo[data-play] [data-step] { animation-play-state: running; }
 @keyframes step { from { opacity: 0; transform: translateY(6px); filter: blur(2px); } }
@@ -67,11 +94,15 @@
 @keyframes swap-out { to { opacity: 0; transform: translateY(-0.55em); filter: blur(3px); } }
 
 @media (max-width: 560px) {
-  .story { margin-top: 2rem; }
-  .prose { max-width: none; }
+  .essay-head { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .essay-head h1 { text-align: center; }
+  .panel { padding: 1.5rem 1rem; }
+  .panel.crop { padding: 1.5rem 0 0 1rem; }
+  .essay article h2 { margin-top: 3rem; }
   .demo .win-body { padding: 1rem 1rem 1.25rem; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .replay { display: none; }
   .demo [data-step], .demo .swap-cell > .was { animation: none !important; }
   .demo .swap-cell > .was { opacity: 0; }
 }

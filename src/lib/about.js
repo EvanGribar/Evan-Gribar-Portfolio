@@ -68,7 +68,12 @@ export function llmsTxt() {
     '',
     callsign.intro,
     '',
-    ...callsign.sections.flatMap((section) => [`### ${section.label}`, '', ...section.text.flatMap((text) => [text, ''])]),
+    ...callsign.sections.flatMap((section) => [
+      `### ${section.label}`, '',
+      ...section.text.flatMap((text) => [text, '']),
+      ...(section.code ? ['```', ...section.code.lines, '```', ''] : []),
+      ...(section.after ?? []).flatMap((text) => [text, '']),
+    ]),
     '## Contact',
     '',
     ...elsewhere.map((item) => `- [${item.name}](${item.href}): ${item.note}`),

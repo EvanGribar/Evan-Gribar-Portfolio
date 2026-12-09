@@ -13,7 +13,7 @@ export default function Page() {
   return (
     <>
       {/* Without script the demos would wait on their first frame forever. */}
-      <noscript><style>{'.demo [data-step],.demo .was{animation:none!important}'}</style></noscript>
+      <noscript><style>{'.demo [data-step],.demo .was,.demo .replay{animation:none!important}.demo .cur{display:none}'}</style></noscript>
       <Callsign />
     </>
   )

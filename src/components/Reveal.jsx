@@ -6,7 +6,7 @@ import { useEffect, useRef } from 'react'
 // when it first scrolls into view (they sit paused on their first frame until
 // then, see .demo in callsign.css), and "Replay" runs them again. Without
 // script, or with reduced motion, the demo just shows its finished state.
-export default function Reveal({ className = '', caption, crop = false, children, ...rest }) {
+export default function Reveal({ className = '', caption, crop = false, end = 0, children, ...rest }) {
   const ref = useRef(null)
   useEffect(() => {
     const el = ref.current
@@ -22,11 +22,14 @@ export default function Reveal({ className = '', caption, crop = false, children
   }, [])
   const replay = () => {
     const el = ref.current
+    // Drop every animation for one frame, then let them all start again.
+    el.dataset.reset = ''
+    void el.offsetWidth
+    delete el.dataset.reset
     el.dataset.play = ''
-    for (const a of el.getAnimations({ subtree: true })) { a.cancel(); a.play() }
   }
   return (
-    <figure ref={ref} className={`demo ${className}`}>
+    <figure ref={ref} className={`demo ${className}`} style={{ '--end': `${end}ms` }}>
       <div className={`panel${crop ? ' crop' : ''}`} {...rest}>
         {children}
         <button type="button" className="replay" onClick={replay}>Replay</button>

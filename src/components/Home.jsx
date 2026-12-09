@@ -8,9 +8,16 @@ import Bio from './Bio.jsx'
 import Status from './Status.jsx'
 import { ExpandRow, Group, LinkRow } from './Rows.jsx'
 
+// The date slot: the star count once there are enough of them, otherwise the
+// latest release (or the version in content.js if it couldn't be fetched).
+function projectWhen(item, repo) {
+  if (repo?.stars >= projects.starsFrom) return `★ ${repo.stars}`
+  return repo?.version ?? item.when
+}
+
 // conditions is the weather the page was built with, if it loaded (see
 // app/page.jsx).
-export default function Home({ conditions = null, stars = {} }) {
+export default function Home({ conditions = null, repos = {} }) {
   useEffect(() => {
     const t = setTimeout(() => {
       try { sessionStorage.setItem(SEEN_KEY, '1') } catch { /* storage may be blocked */ }
@@ -43,7 +50,7 @@ export default function Home({ conditions = null, stars = {} }) {
           {projects.items.map((item) => (
             <LinkRow
               key={item.name}
-              item={{ ...item, when: stars[item.repo] >= projects.starsFrom ? `★ ${stars[item.repo]}` : item.when }}
+              item={{ ...item, when: projectWhen(item, repos[item.repo]) }}
             />
           ))}
         </Group>

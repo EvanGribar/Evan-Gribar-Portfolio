@@ -133,11 +133,16 @@ test('the entrance animation comes off once it has played', async () => {
 })
 
 test('a project shows its release until it has enough stars', () => {
-  const { unmount } = render(<Home stars={{ 'EvanGribar/Callsign': 3 }} />)
+  const { unmount } = render(<Home repos={{ 'EvanGribar/Callsign': { stars: 3, version: null } }} />)
   expect(screen.getByRole('link', { name: /Callsign/ })).toHaveAttribute('href', 'https://github.com/EvanGribar/Callsign')
   expect(screen.getByText('v0.3.1')).toBeInTheDocument()
   unmount()
-  render(<Home stars={{ 'EvanGribar/Callsign': 42 }} />)
+  render(<Home repos={{ 'EvanGribar/Callsign': { stars: 42, version: 'v0.4.0' } }} />)
   expect(screen.getByText('★ 42')).toBeInTheDocument()
   expect(screen.queryByText('v0.3.1')).toBeNull()
+})
+
+test('a project shows the latest release tag when it has one', () => {
+  render(<Home repos={{ 'EvanGribar/Callsign': { stars: 3, version: 'v0.4.0' } }} />)
+  expect(screen.getByText('v0.4.0')).toBeInTheDocument()
 })

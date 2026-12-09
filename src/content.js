@@ -113,7 +113,7 @@ export const projects = {
   items: [
     {
       name: 'Callsign',
-      note: 'Stable codes for errors',
+      note: 'an open source tool for stable error codes',
       when: 'v0.3.1',
       repo: 'EvanGribar/Callsign',
       href: 'https://github.com/EvanGribar/Callsign',

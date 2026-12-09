@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.3.0](https://github.com/EvanGribar/Personal-Website/compare/v2.2.0...v2.3.0) (2026-12-09)
+
+
+### Features
+
+* track Callsign latest release automatically ([#63](https://github.com/EvanGribar/Personal-Website/issues/63)) ([494690c](https://github.com/EvanGribar/Personal-Website/commit/494690c515f94a06936eb2c34ba8085a3572a2d8))
+
 ## [2.2.0](https://github.com/EvanGribar/Personal-Website/compare/v2.1.1...v2.2.0) (2026-12-09)
 
 

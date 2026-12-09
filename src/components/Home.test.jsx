@@ -134,7 +134,7 @@ test('the entrance animation comes off once it has played', async () => {
 
 test('a project shows its release until it has enough stars', () => {
   const { unmount } = render(<Home repos={{ 'EvanGribar/Callsign': { stars: 3, version: null } }} />)
-  expect(screen.getByRole('link', { name: /Callsign/ })).toHaveAttribute('href', 'https://github.com/EvanGribar/Callsign')
+  expect(screen.getByRole('link', { name: /Callsign/ })).toHaveAttribute('href', '/callsign')
   expect(screen.getByText('v0.3.1')).toBeInTheDocument()
   unmount()
   render(<Home repos={{ 'EvanGribar/Callsign': { stars: 42, version: 'v0.4.0' } }} />)

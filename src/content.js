@@ -93,18 +93,6 @@ export const education = [
   },
 ]
 
-export const leadership = [
-  {
-    name: 'Million Dollar Band',
-    note: 'Manager',
-    when: '2025 – 2026',
-    detail: [
-      "Managed logistics for The University of Alabama's 400+ member marching band, helping rehearsals, game days and performances run on schedule.",
-      'Coordinated with directors and fellow staff on equipment, setup and timing in a fast-paced, time-sensitive environment.',
-    ],
-  },
-]
-
 // Open-source projects. Rows link to the repo. The date slot shows the star
 // count once it reaches starsFrom (fetched on the server, see lib/github.js),
 // and until then the release in `when`, so a young repo never reads "0".

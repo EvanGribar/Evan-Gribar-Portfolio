@@ -16,7 +16,10 @@ export default function Callsign() {
       <main className="home essay" id="main">
         <header className="head essay-head" data-in style={{ '--i': 0 }}>
           <div className="rule" aria-hidden="true" />
-          <Link className="back" href={author.href}>{author.name}</Link>
+          <Link className="back" href={author.href} aria-label={`Back to ${author.name}`}>
+            <svg className="back-arrow" viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="M8 5H2M4.75 2.25L2 5l2.75 2.75" /></svg>
+            <span>{author.name}</span>
+          </Link>
           <h1>{callsign.title}</h1>
           <time className="date" dateTime={date.iso}>{date.text}</time>
         </header>
@@ -42,18 +45,13 @@ export default function Callsign() {
             </section>
           ))}
 
-          <p className="closing" data-reveal>{callsign.closing.text}</p>
-
-          <div className="actions" data-reveal>
-            <a className="btn primary" href={callsign.repo} target="_blank" rel="noreferrer">
-              {callsign.closing.github}
-              <svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="M2.5 7.5l5-5M3 2.5h4.5V7" /></svg>
-            </a>
-            <Link className="btn" href={author.href}>
-              <svg className="back-arrow" viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="M7.5 5h-5M5 2.5L2.5 5 5 7.5" /></svg>
-              {callsign.closing.home}
-            </Link>
-          </div>
+          <p className="closing" data-reveal>
+            {callsign.closing.before}
+            <span className="nw"><a className="src" href={callsign.repo} target="_blank" rel="noreferrer">
+              {callsign.closing.link}
+              <svg viewBox="0 0 10 10" width="9" height="9" aria-hidden="true"><path d="M2.5 7.5l5-5M3 2.5h4.5V7" /></svg>
+            </a>{callsign.closing.after}</span>
+          </p>
 
           <aside className="footnote" id={`fn-${callsign.footnote.mark}`} data-reveal aria-label="Footnote">
             <span className="foot-label">Footnote</span>

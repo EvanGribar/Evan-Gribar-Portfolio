@@ -64,7 +64,7 @@ export const callsign = {
   ],
   // How the page ends: a sentence, two buttons, then the footnote the hero's
   // caption points to.
-  closing: { text: 'The source, install steps for other agents and the full documentation are on GitHub.', github: 'Callsign on GitHub', home: 'Back to Evan Gribar' },
+  closing: { before: 'The source, install steps for other agents and the full documentation are on ', link: 'GitHub', after: '.' },
   footnote: { mark: '1', text: 'The codes, file names and functions in these demos are made up to show the idea.' },
   demos: {
     code: {

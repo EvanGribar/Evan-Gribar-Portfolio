@@ -7,8 +7,24 @@
    tinted panels with a caption. */
 .essay-head { display: grid; grid-template-columns: var(--label) minmax(0, 1fr) auto; align-items: baseline; gap: 0 1rem; }
 .essay-head h1 { font-weight: 500; }
-.back { color: var(--dim); transition: color 0.2s ease; }
-@media (hover: hover) { .back:hover { color: var(--ink); } }
+.back { position: relative; display: inline-block; color: var(--dim); transition: color 0.2s ease; }
+.back span { display: inline-block; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+.back-arrow { position: absolute; left: 0; top: 50%; margin-top: -5px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transform: translateX(-6px); transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+/* the arrow grows out of the name: on hover or focus, and always where there is no hover */
+.back:focus-visible span, .back:focus-visible .back-arrow { transition-duration: 0.45s; }
+.back:focus-visible { color: var(--ink); }
+.back:focus-visible span { transform: translateX(16px); }
+.back:focus-visible .back-arrow { opacity: 1; transform: none; }
+@media (hover: hover) {
+  .back:hover { color: var(--ink); }
+  .back:hover span { transform: translateX(16px); }
+  .back:hover .back-arrow { opacity: 1; transform: none; }
+}
+@media (hover: none) { .back span { transform: translateX(16px); } .back-arrow { opacity: 1; transform: none; } }
+.nw { white-space: nowrap; }
+.src { color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; transition: text-decoration-color 0.2s ease; }
+.src svg { margin-left: 0.2rem; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+@media (hover: hover) { .src:hover { text-decoration-color: currentColor; } .src:hover svg { transform: translate(1px, -1px); } }
 .date { color: var(--dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 .essay article { margin-top: 2.25rem; }
@@ -36,17 +52,6 @@
 .term-block pre { margin: 0; padding: 0.875rem 1rem; overflow-x: auto; font: 0.75rem/1.25rem ui-monospace, 'SF Mono', Menlo, Consolas, monospace; letter-spacing: 0; }
 
 .essay article > .closing { margin-top: 1.75rem; }
-
-/* the two ways out: the source, and back home */
-.actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; }
-.btn { display: inline-flex; align-items: center; gap: 0.5rem; height: 2.25rem; padding: 0 1rem; border-radius: 9px; box-shadow: inset 0 0 0 1px var(--rule); color: var(--dim); font-weight: 520; white-space: nowrap; transition: color 0.2s ease; }
-.btn svg { flex: none; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s var(--open, cubic-bezier(0.22, 1, 0.36, 1)); }
-.btn.primary { background: var(--ink); box-shadow: none; color: var(--bg); }
-@media (hover: hover) {
-  .btn:not(.primary):hover { color: var(--ink); }
-  .btn.primary:hover svg { transform: translate(2px, -2px); }
-  .btn:hover .back-arrow { transform: translateX(-2px); }
-}
 
 /* footnotes: the marker jumps to the note, the note jumps back; no hover needed */
 .demo figcaption sup a, .footnote sup { font-size: 0.625rem; line-height: 0; vertical-align: 0.35em; }
@@ -203,7 +208,6 @@
   .essay article h2 { margin-top: 3rem; }
   .demo .win-body { padding: 1rem 1rem 1.25rem; }
   .demo .to-chip, .demo .to-pay { display: none; }
-  .actions .btn { flex: 1 1 100%; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) {
   .replay { display: none; }

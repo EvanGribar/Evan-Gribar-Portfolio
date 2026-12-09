@@ -74,7 +74,7 @@ export function llmsTxt() {
       ...(section.code ? ['```', ...section.code.lines, '```', ''] : []),
       ...(section.after ?? []).flatMap((text) => [text, '']),
     ]),
-    `${callsign.closing.text} ${callsign.repo}`,
+    `${callsign.closing.before}${callsign.closing.link}${callsign.closing.after} ${callsign.repo}`,
     '',
     `Footnote: ${callsign.footnote.text}`,
     '',

@@ -42,15 +42,26 @@ export default function Callsign() {
             </section>
           ))}
 
-          <p className="closing" data-reveal>
-            {callsign.closing.before}
-            <a href={callsign.repo} target="_blank" rel="noreferrer">{callsign.closing.link}</a>
-            {callsign.closing.after}
-          </p>
+          <p className="closing" data-reveal>{callsign.closing.text}</p>
 
-          <aside className="footnote" data-reveal aria-label="Footnote">
+          <div className="actions" data-reveal>
+            <a className="btn primary" href={callsign.repo} target="_blank" rel="noreferrer">
+              {callsign.closing.github}
+              <svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="M2.5 7.5l5-5M3 2.5h4.5V7" /></svg>
+            </a>
+            <Link className="btn" href={author.href}>
+              <svg className="back-arrow" viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="M7.5 5h-5M5 2.5L2.5 5 5 7.5" /></svg>
+              {callsign.closing.home}
+            </Link>
+          </div>
+
+          <aside className="footnote" id={`fn-${callsign.footnote.mark}`} data-reveal aria-label="Footnote">
             <span className="foot-label">Footnote</span>
-            <p><sup>{callsign.footnote.mark}</sup> {callsign.footnote.text}</p>
+            <p>
+              <a className="fn-back" href={`#fnref-${callsign.footnote.mark}`} aria-label="Back to where this is mentioned">{callsign.footnote.mark}</a>
+              {' '}{callsign.footnote.text}
+              {' '}<a className="fn-return" href={`#fnref-${callsign.footnote.mark}`} aria-label="Back to where this is mentioned">↩</a>
+            </p>
           </aside>
         </article>
       </main>

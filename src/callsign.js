@@ -62,8 +62,9 @@ export const callsign = {
       after: ['Then ask: "Set up Callsign and maintain error codes throughout this project."'],
     },
   ],
-  // How the page ends: one sentence with the link inside it, then a footnote.
-  closing: { before: 'The source, install steps for other agents and the full documentation are on ', link: 'GitHub', after: '.' },
+  // How the page ends: a sentence, two buttons, then the footnote the hero's
+  // caption points to.
+  closing: { text: 'The source, install steps for other agents and the full documentation are on GitHub.', github: 'Callsign on GitHub', home: 'Back to Evan Gribar' },
   footnote: { mark: '1', text: 'The codes, file names and functions in these demos are made up to show the idea.' },
   demos: {
     code: {

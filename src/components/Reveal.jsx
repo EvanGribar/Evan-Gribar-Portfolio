@@ -34,7 +34,7 @@ export default function Reveal({ className = '', caption, crop = false, mark, en
         {children}
         <button type="button" className="replay" onClick={replay}>Replay</button>
       </div>
-      {caption && <figcaption>{caption}{mark && <sup>{mark}</sup>}</figcaption>}
+      {caption && <figcaption>{caption}{mark && <sup><a id={`fnref-${mark}`} href={`#fn-${mark}`} aria-label={`Footnote ${mark}`}>{mark}</a></sup>}</figcaption>}
     </figure>
   )
 }

@@ -36,9 +36,28 @@
 .term-block pre { margin: 0; padding: 0.875rem 1rem; overflow-x: auto; font: 0.75rem/1.25rem ui-monospace, 'SF Mono', Menlo, Consolas, monospace; letter-spacing: 0; }
 
 .essay article > .closing { margin-top: 1.75rem; }
-.closing a { text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: 3px; transition: text-decoration-color 0.2s ease, color 0.2s ease; }
-@media (hover: hover) { .closing a:hover { text-decoration-color: var(--ink); } }
-.demo figcaption sup, .footnote sup { font-size: 0.625rem; line-height: 0; vertical-align: 0.35em; }
+
+/* the two ways out: the source, and back home */
+.actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; }
+.btn { display: inline-flex; align-items: center; gap: 0.5rem; height: 2.25rem; padding: 0 1rem; border-radius: 9px; box-shadow: inset 0 0 0 1px var(--rule); color: var(--dim); font-weight: 520; white-space: nowrap; transition: color 0.2s ease; }
+.btn svg { flex: none; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s var(--open, cubic-bezier(0.22, 1, 0.36, 1)); }
+.btn.primary { background: var(--ink); box-shadow: none; color: var(--bg); }
+@media (hover: hover) {
+  .btn:not(.primary):hover { color: var(--ink); }
+  .btn.primary:hover svg { transform: translate(2px, -2px); }
+  .btn:hover .back-arrow { transform: translateX(-2px); }
+}
+
+/* footnotes: the marker jumps to the note, the note jumps back; no hover needed */
+.demo figcaption sup a, .footnote sup { font-size: 0.625rem; line-height: 0; vertical-align: 0.35em; }
+.demo figcaption sup a { padding: 0 0.125rem; color: var(--dim); text-decoration: underline; text-underline-offset: 2px; }
+.demo figcaption sup a { scroll-margin-top: 12rem; }
+.footnote { scroll-margin-top: 6rem; }
+.footnote .fn-back, .footnote .fn-return { color: var(--ink); }
+.footnote .fn-back { font-size: 0.625rem; vertical-align: 0.35em; text-decoration: underline; text-underline-offset: 2px; }
+.footnote .fn-return { padding-left: 0.125rem; text-decoration: none; }
+.footnote:target p { color: var(--ink); }
+.footnote p { transition: color 0.4s ease; }
 .footnote { margin-top: 3rem; }
 .footnote .foot-label { display: block; padding-bottom: 0.625rem; border-bottom: 1px solid var(--rule); color: var(--dim); font-size: 0.6875rem; line-height: 1rem; letter-spacing: 0.06em; text-transform: uppercase; }
 .essay article .footnote p { margin-top: 0.75rem; color: var(--dim); font-size: 0.75rem; line-height: 1.125rem; }
@@ -182,6 +201,7 @@
   .essay article h2 { margin-top: 3rem; }
   .demo .win-body { padding: 1rem 1rem 1.25rem; }
   .demo .to-chip, .demo .to-pay { display: none; }
+  .actions .btn { flex: 1 1 100%; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) {
   .replay { display: none; }

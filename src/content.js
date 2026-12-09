@@ -105,6 +105,23 @@ export const leadership = [
   },
 ]
 
+// Open-source projects. Rows link to the repo. The date slot shows the star
+// count once it reaches starsFrom (fetched on the server, see lib/github.js),
+// and until then the release in `when`, so a young repo never reads "0".
+export const projects = {
+  starsFrom: 10,
+  items: [
+    {
+      name: 'Callsign',
+      note: 'Stable codes for errors',
+      when: 'v0.3.1',
+      repo: 'EvanGribar/Callsign',
+      href: 'https://github.com/EvanGribar/Callsign',
+      summary: 'Gives errors stable codes, with a CLI and agent skills.',
+    },
+  ],
+}
+
 export const elsewhere = [
   { name: 'Email', note: 'evangribar@icloud.com', href: 'mailto:evangribar@icloud.com', copy: 'evangribar@icloud.com' },
   { name: 'LinkedIn', note: 'in/evangribar', href: 'https://www.linkedin.com/in/evangribar/' },

@@ -5,7 +5,7 @@ import Home from './Home.jsx'
 test('renders the name and every section', () => {
   render(<Home />)
   expect(screen.getByRole('heading', { level: 1, name: 'Evan Gribar' })).toBeInTheDocument()
-  for (const label of ['Work', 'Education', 'Leadership', 'Elsewhere']) {
+  for (const label of ['Work', 'Education', 'Leadership', 'Projects', 'Elsewhere']) {
     expect(screen.getByRole('heading', { level: 2, name: label })).toBeInTheDocument()
   }
 })
@@ -130,4 +130,14 @@ test('the entrance animation comes off once it has played', async () => {
     document.documentElement.classList.remove('seen')
     vi.useRealTimers()
   }
+})
+
+test('a project shows its release until it has enough stars', () => {
+  const { unmount } = render(<Home stars={{ 'EvanGribar/Callsign': 3 }} />)
+  expect(screen.getByRole('link', { name: /Callsign/ })).toHaveAttribute('href', 'https://github.com/EvanGribar/Callsign')
+  expect(screen.getByText('v0.3.1')).toBeInTheDocument()
+  unmount()
+  render(<Home stars={{ 'EvanGribar/Callsign': 42 }} />)
+  expect(screen.getByText('★ 42')).toBeInTheDocument()
+  expect(screen.queryByText('v0.3.1')).toBeNull()
 })

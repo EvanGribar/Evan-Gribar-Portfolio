@@ -72,6 +72,7 @@ export function LinkRow({ item }) {
         <a className="hit" href={item.href} {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}>
           <Label name={item.name} note={item.note} />
         </a>
+        {item.when && <span className="when">{item.when}</span>}
         {item.copy && <CopyButton value={item.copy} />}
       </div>
     </li>

@@ -35,8 +35,7 @@
 .term-bar { padding: 0.5rem 1rem; border-bottom: 1px solid var(--rule); color: var(--dim); font-size: 0.75rem; line-height: 1rem; }
 .term-block pre { margin: 0; padding: 0.875rem 1rem; overflow-x: auto; font: 0.75rem/1.25rem ui-monospace, 'SF Mono', Menlo, Consolas, monospace; letter-spacing: 0; }
 
-.links { margin: 1rem calc(var(--pad) * -1) 0; }
-.links .hit { display: inline-block; }
+.links { margin-top: 1rem; }
 
 /* Faux product screens. Every animated part ([data-step]) waits, paused on
    its first frame, until the demo scrolls into view (Reveal sets data-play),
@@ -137,23 +136,41 @@
 
 /* ---------- The pill: where you are, and how far ---------- */
 
+.lens { position: absolute; }
 .island {
   position: fixed; left: 50%; bottom: 1.5rem; z-index: 20;
   display: flex; align-items: center; gap: 0.5rem; height: 2rem; padding: 0 0.875rem 0 0.5625rem;
-  border-radius: 999px; color: var(--ink); font-size: 0.75rem; line-height: 1rem; white-space: nowrap;
-  background: color-mix(in srgb, var(--bg) 72%, transparent);
-  -webkit-backdrop-filter: blur(14px) saturate(1.5); backdrop-filter: blur(14px) saturate(1.5);
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 8px 24px -8px rgba(0, 0, 0, 0.18);
+  border-radius: 999px; color: var(--dim); font-size: 0.75rem; line-height: 1rem; white-space: nowrap;
+  /* where an SVG lens can't run: a plain frosted blur */
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  -webkit-backdrop-filter: blur(18px) contrast(0.4) brightness(1.5) saturate(1.7);
+  backdrop-filter: blur(18px) contrast(0.4) brightness(1.5) saturate(1.7);
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.07), 0 1px 2px rgba(0, 0, 0, 0.04), 0 6px 14px -4px rgba(0, 0, 0, 0.07), 0 18px 40px -12px rgba(0, 0, 0, 0.14);
   opacity: 0; visibility: hidden; transform: translate(-50%, 1rem);
   transition: opacity 0.4s ease, transform 0.52s var(--open, cubic-bezier(0.22, 1, 0.36, 1)), visibility 0s 0.52s;
+}
+/* the lens: blur, refract at the rim, then lift */
+.island[data-lens] {
+  background: color-mix(in srgb, var(--bg) 30%, transparent);
+  backdrop-filter: blur(5px) url('#cs-lens') contrast(0.7) brightness(1.2) saturate(1.9);
 }
 .island[data-on] { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition-delay: 0s; }
 .island svg { flex: none; }
 .ring-track, .ring { fill: none; stroke-width: 1.75; }
 .ring-track { stroke: var(--rule); }
 .ring { --p: 0; stroke: var(--ink); stroke-linecap: round; stroke-dashoffset: calc(47.12 * (1 - var(--p))); }
-.island-label { animation: island-in 0.45s cubic-bezier(0.25, 0.8, 0.25, 1) both; }
+.island-label { color: var(--dim); animation: island-in 0.45s cubic-bezier(0.25, 0.8, 0.25, 1) both; }
 @keyframes island-in { from { opacity: 0; transform: translateY(0.55em); filter: blur(3px); } }
+
+@media (prefers-color-scheme: dark) {
+  .island {
+    box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.14), inset 0 0.5px 0 rgba(255, 255, 255, 0.1), 0 6px 14px -4px rgba(0, 0, 0, 0.4), 0 18px 40px -12px rgba(0, 0, 0, 0.5);
+  }
+  .island[data-lens] {
+    background: color-mix(in srgb, var(--bg) 45%, transparent);
+    backdrop-filter: blur(5px) url('#cs-lens') contrast(0.9) brightness(1.1) saturate(1.5);
+  }
+}
 
 /* ---------- Scroll reveal: blocks below the first screen rise in ---------- */
 

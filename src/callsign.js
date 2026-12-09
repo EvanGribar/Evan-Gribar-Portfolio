@@ -8,7 +8,7 @@ export const callsign = {
   title: 'Callsign',
   description: 'Callsign gives every error in an app its own permanent code, so anyone can trace a problem back to the exact spot in the software. Open source, by Evan Gribar.',
   author: { name: 'Evan Gribar', href: '/' },
-  date: { text: '9 December, 2026', iso: '2026-12-09' },
+  date: { text: 'December 9, 2026', iso: '2026-12-09' },
   intro:
     "Callsign gives every error in an app its own permanent code, so anyone can trace a problem back to the exact spot in the software. I built it to make bugs easier to find, and it's open source.",
   hero: { demo: 'code', caption: 'What a customer sees when a payment fails.' },

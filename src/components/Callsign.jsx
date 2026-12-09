@@ -44,10 +44,12 @@ export default function Callsign() {
 
           <section aria-labelledby="s-links">
             <h2 id="s-links" data-reveal>Links</h2>
-            <ul className="links" data-reveal>
-              <li><a className="hit" href={callsign.repo} target="_blank" rel="noreferrer"><span className="name">Callsign on GitHub</span><span className="comma">, </span><span className="note">source and install steps</span></a></li>
-              <li><Link className="hit" href="/"><span className="name">Back home</span><span className="comma">, </span><span className="note">{author.name}</span></Link></li>
-            </ul>
+            <div className="list links" data-reveal>
+              <ul>
+                <li><div className="line"><a className="hit" href={callsign.repo} target="_blank" rel="noreferrer"><span className="name">Callsign on GitHub</span><span className="comma">, </span><span className="note">source and install steps</span></a></div></li>
+                <li><div className="line"><Link className="hit" href="/"><span className="name">Back home</span><span className="comma">, </span><span className="note">{author.name}</span></Link></div></li>
+              </ul>
+            </div>
           </section>
         </article>
       </main>

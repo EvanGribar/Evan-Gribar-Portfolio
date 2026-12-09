@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.2.0](https://github.com/EvanGribar/Personal-Website/compare/v2.1.1...v2.2.0) (2026-12-09)
+
+
+### Features
+
+* add Projects section with Callsign ([#61](https://github.com/EvanGribar/Personal-Website/issues/61)) ([0858c27](https://github.com/EvanGribar/Personal-Website/commit/0858c27edeb2fa96cd3ce48467338598f6ad4267))
+
+
+### Bug Fixes
+
+* keep Copied up when Copy is clicked again ([#59](https://github.com/EvanGribar/Personal-Website/issues/59)) ([a7c18c8](https://github.com/EvanGribar/Personal-Website/commit/a7c18c8ddd169a239e849fa741ddea81d7502565))
+
 ## [2.1.1](https://github.com/EvanGribar/Personal-Website/compare/v2.1.0...v2.1.1) (2026-12-08)
 
 

@@ -24,7 +24,7 @@ export default function Callsign() {
         <article>
           <p className="lede" data-in style={{ '--i': 1 }}>{callsign.intro}</p>
           <div data-in style={{ '--i': 2 }}>
-            <Demo name={hero.demo} data={callsign.demos[hero.demo]} caption={hero.caption} />
+            <Demo name={hero.demo} data={callsign.demos[hero.demo]} caption={hero.caption} mark={hero.mark} />
           </div>
 
           {callsign.sections.map((section, n) => (
@@ -42,15 +42,16 @@ export default function Callsign() {
             </section>
           ))}
 
-          <section aria-labelledby="s-links">
-            <h2 id="s-links" data-reveal>Links</h2>
-            <div className="list links" data-reveal>
-              <ul>
-                <li><div className="line"><a className="hit" href={callsign.repo} target="_blank" rel="noreferrer"><span className="name">Callsign on GitHub</span><span className="comma">, </span><span className="note">source and install steps</span></a></div></li>
-                <li><div className="line"><Link className="hit" href="/"><span className="name">Back home</span><span className="comma">, </span><span className="note">{author.name}</span></Link></div></li>
-              </ul>
-            </div>
-          </section>
+          <p className="closing" data-reveal>
+            {callsign.closing.before}
+            <a href={callsign.repo} target="_blank" rel="noreferrer">{callsign.closing.link}</a>
+            {callsign.closing.after}
+          </p>
+
+          <aside className="footnote" data-reveal aria-label="Footnote">
+            <span className="foot-label">Footnote</span>
+            <p><sup>{callsign.footnote.mark}</sup> {callsign.footnote.text}</p>
+          </aside>
         </article>
       </main>
       <Scroll title={callsign.title} />

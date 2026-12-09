@@ -35,7 +35,13 @@
 .term-bar { padding: 0.5rem 1rem; border-bottom: 1px solid var(--rule); color: var(--dim); font-size: 0.75rem; line-height: 1rem; }
 .term-block pre { margin: 0; padding: 0.875rem 1rem; overflow-x: auto; font: 0.75rem/1.25rem ui-monospace, 'SF Mono', Menlo, Consolas, monospace; letter-spacing: 0; }
 
-.links { margin-top: 1rem; }
+.essay article > .closing { margin-top: 1.75rem; }
+.closing a { text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: 3px; transition: text-decoration-color 0.2s ease, color 0.2s ease; }
+@media (hover: hover) { .closing a:hover { text-decoration-color: var(--ink); } }
+.demo figcaption sup, .footnote sup { font-size: 0.625rem; line-height: 0; vertical-align: 0.35em; }
+.footnote { margin-top: 3rem; }
+.footnote .foot-label { display: block; padding-bottom: 0.625rem; border-bottom: 1px solid var(--rule); color: var(--dim); font-size: 0.6875rem; line-height: 1rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.essay article .footnote p { margin-top: 0.75rem; color: var(--dim); font-size: 0.75rem; line-height: 1.125rem; }
 
 /* Faux product screens. Every animated part ([data-step]) waits, paused on
    its first frame, until the demo scrolls into view (Reveal sets data-play),

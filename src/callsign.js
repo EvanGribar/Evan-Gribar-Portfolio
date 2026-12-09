@@ -11,7 +11,7 @@ export const callsign = {
   date: { text: 'December 9, 2026', iso: '2026-12-09' },
   intro:
     "Callsign gives every error in an app its own permanent code, so anyone can trace a problem back to the exact spot in the software. I built it to make bugs easier to find, and it's open source.",
-  hero: { demo: 'code', caption: 'What a customer sees when a payment fails.' },
+  hero: { demo: 'code', caption: 'What a customer sees when a payment fails.', mark: '1' },
   sections: [
     {
       label: 'The problem',
@@ -62,6 +62,9 @@ export const callsign = {
       after: ['Then ask: "Set up Callsign and maintain error codes throughout this project."'],
     },
   ],
+  // How the page ends: one sentence with the link inside it, then a footnote.
+  closing: { before: 'The source, install steps for other agents and the full documentation are on ', link: 'GitHub', after: '.' },
+  footnote: { mark: '1', text: 'The codes, file names and functions in these demos are made up to show the idea.' },
   demos: {
     code: {
       window: 'Checkout',

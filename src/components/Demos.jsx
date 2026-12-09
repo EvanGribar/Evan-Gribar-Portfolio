@@ -35,9 +35,9 @@ function Pointer({ className = '', delay, ...style }) {
 // The customer's screen: they press Pay, the payment fails, and the error
 // now carries a code. The window is pinned to the corner and runs off the
 // edges of its panel.
-function CodeDemo({ d, caption }) {
+function CodeDemo({ d, caption, mark }) {
   return (
-    <Reveal className="demo-code" crop caption={caption} end={4300} role="img" aria-label={`A checkout screen. After Pay now is pressed, the error reads: ${d.message} ${d.codeLabel}: ${d.code}.`}>
+    <Reveal className="demo-code" crop caption={caption} mark={mark} end={4300} role="img" aria-label={`A checkout screen. After Pay now is pressed, the error reads: ${d.message} ${d.codeLabel}: ${d.code}.`}>
       <div className="win" aria-hidden="true">
         <div className="win-bar"><i /><i /><i /><span>{d.window}</span></div>
         <div className="win-body">
@@ -109,7 +109,7 @@ function StableDemo({ d, caption }) {
 
 const demos = { code: CodeDemo, lookup: LookupDemo, stable: StableDemo }
 
-export default function Demo({ name, data, caption }) {
+export default function Demo({ name, data, caption, mark }) {
   const Component = demos[name]
-  return <Component d={data} caption={caption} />
+  return <Component d={data} caption={caption} mark={mark} />
 }
